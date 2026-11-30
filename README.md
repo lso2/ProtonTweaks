@@ -108,7 +108,9 @@ View the walkthrough video on YouTube:
 
 ### Step 1: Download Extension
 
-[Chrome Web Store](https://chromewebstore.google.com/detail/proton-tweaks/dpfgmnjpghkacpfconkkpapnmolmlpfn)
+Install the [Extension](https://chromewebstore.google.com/detail/proton-tweaks/dpfgmnjpghkacpfconkkpapnmolmlpfn) from the Chrome Web Store.
+
+[![Chrome Web Store](https://img.shields.io/badge/Chrome_Web_Store-2b79d9?style=for-the-badge&logo=chromewebstore&logoColor=white)](https://chromewebstore.google.com/detail/proton-tweaks/dpfgmnjpghkacpfconkkpapnmolmlpfn)
 
 ### Step 2: Open the Popup
 
