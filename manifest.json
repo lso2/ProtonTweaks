@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Proton Tweaks",
-  "version": "2.12.0",
+  "version": "2.12.1",
   "description": "Customize Proton Mail: themes, your own colors, compact rows, category tabs in folders and Proton's apps in a rail on the left.",
   "permissions": [
     "storage"

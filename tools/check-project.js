@@ -21,6 +21,11 @@ const DEV_TOOLS = ['tools/check-project.js', 'tools/build-palettes.js',
   'tools/store/store-screens.js', 'tools/store/store-video.js', 'tools/store/video-cards.js', 'tools/store/video-edit.js'];
 // Shipped with the extension and read by people, not by Chrome.
 const PROJECT_FILES = ['LICENSE'];
+// GitHub repository files, left out of the store package (docs/store-media/README.md): the README, its changelog and
+// the README images.
+const REPO_FILES = ['README.md', 'CHANGELOG.md', 'screens/banner.png', 'screens/walkthrough-banner.png',
+  'screens/01-inbox.png', 'screens/02-theme.png', 'screens/03-folders.png', 'screens/04-settings-panel.png',
+  'screens/05-side-rail.png'];
 const IGNORED_DIRS = ['.bak', '.complete', '.run', '_scripts', '.not__current', '.git', 'node_modules', '_to_delete', 'Claude outputs'];
 const HEADER_TYPES = ['.js', '.css', '.html'];
 const issues = [];
@@ -63,6 +68,7 @@ pages.filter(([page]) => page).forEach(([page, source]) => {
 });
 DEV_TOOLS.forEach(f => addLoad(f, 'dev tool'));
 PROJECT_FILES.forEach(f => addLoad(f, 'project file'));
+REPO_FILES.forEach(f => addLoad(f, 'repository file'));
 
 const sources = walk(EXT_ROOT, EXT_ROOT, []);
 const docsRoot = path.join(PROJECT_ROOT, DOCS_DIR);
@@ -83,7 +89,8 @@ loaded.forEach((source, f) => {
 
 sources.forEach(f => {
   const size = fs.statSync(path.join(EXT_ROOT, f)).size;
-  if (size > MAX_BYTES) issues.push(`size: ${extName}/${f} is ${size} bytes, over ${MAX_BYTES}`);
+  // The 30 KB limit applies to text files. Images are exempt.
+  if (!f.endsWith('.png') && size > MAX_BYTES) issues.push(`size: ${extName}/${f} is ${size} bytes, over ${MAX_BYTES}`);
   const docPath = `${DOCS_DIR}/${f}.md`;
   if (HEADER_TYPES.includes(path.extname(f))) {
     const head = fs.readFileSync(path.join(EXT_ROOT, f), 'utf8').split('\n').slice(0, 12).join('\n');

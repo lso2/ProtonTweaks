@@ -372,10 +372,11 @@ label.pcs-row {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  padding: 8px 16px 10px;
+  gap: 4px;
+  padding: 8px 8px 10px;
   color: var(--pcs-text-hint);
-  font-size: 12px;
+  font-size: 11px;
+  white-space: nowrap;
 }
 .pcs-footer-link {
   display: inline-flex;
