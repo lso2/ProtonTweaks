@@ -1,0 +1,186 @@
+{
+  "manifest_version": 3,
+  "name": "Proton Tweaks",
+  "version": "2.12.0",
+  "description": "Customize Proton Mail: themes, your own colors, compact rows, category tabs in folders and Proton's apps in a rail on the left.",
+  "permissions": [
+    "storage"
+  ],
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "Proton Tweaks",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png"
+    }
+  },
+  "options_ui": {
+    "page": "settings.html",
+    "open_in_tab": true
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://mail.proton.me/*"
+      ],
+      "css": [
+        "tone-functions.css",
+        "more-compact-sidebar.css",
+        "extra-compact-sidebar.css",
+        "header-rows.css",
+        "storage-meter.css",
+        "compose-button.css",
+        "palette-light.css",
+        "palette-dark.css",
+        "theme-dark-base.css",
+        "theme-dark.css",
+        "theme-darker.css",
+        "theme-black.css",
+        "muted-color.css",
+        "monokai-palette.css",
+        "muted-prominent.css",
+        "muted-text.css",
+        "color-unread-rows.css",
+        "row-checkboxes.css",
+        "colored-row-chips.css",
+        "mail-density.css",
+        "header-compact.css",
+        "category-labels.css",
+        "folder-categories.css",
+        "panel-inside.css",
+        "logo-tone.css",
+        "app-rail.css",
+        "rail-monokai.css",
+        "quick-settings.css"
+      ],
+      "js": [
+        "shared/rail-catalog.js",
+        "shared/settings-store.js",
+        "shared/setting-controls.js",
+        "shared/tone-math.js",
+        "shared/theme-schemes.js",
+        "content/section-tagger.js",
+        "content/layout-style.js",
+        "content/page-flags.js",
+        "content/theme-tone.js",
+        "content/mail-categories.js",
+        "content/category-select.js",
+        "content/folder-categories.js",
+        "content/panel-inside.js",
+        "content/sidebar-boot.js",
+        "content/header-compact.js",
+        "content/compose-room.js",
+        "content/proton-theme.js",
+        "content/mail-colors.js",
+        "content/proton-density.js",
+        "content/rail-icons.js",
+        "content/rail-harvest.js",
+        "content/rail-collapse.js",
+        "content/rail-duotone.js",
+        "content/rail-monokai.js",
+        "content/app-rail.js",
+        "content/rail-tone.js",
+        "content/menu-icons.js",
+        "content/rail-apps-menu.js",
+        "content/rail-tooltip.js",
+        "content/rail-boot.js",
+        "content/quick-settings-panel.js",
+        "content/quick-settings-dropdown.js",
+        "content/quick-settings-density.js",
+        "content/quick-settings-theme.js",
+        "content/theme-request.js",
+        "content/quick-settings-boot.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://mail.proton.me/*"
+      ],
+      "js": [
+        "content/category-data.js"
+      ],
+      "run_at": "document_idle",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://calendar.proton.me/*",
+        "https://drive.proton.me/*",
+        "https://docs.proton.me/*",
+        "https://sheets.proton.me/*",
+        "https://pass.proton.me/*",
+        "https://wallet.proton.me/*",
+        "https://lumo.proton.me/*",
+        "https://meet.proton.me/*",
+        "https://account.proton.me/*"
+      ],
+      "css": [
+        "tone-functions.css",
+        "palette-light.css",
+        "palette-dark.css",
+        "storage-meter.css",
+        "logo-tone.css",
+        "app-rail.css",
+        "rail-monokai.css"
+      ],
+      "js": [
+        "shared/rail-catalog.js",
+        "shared/settings-store.js",
+        "shared/setting-controls.js",
+        "shared/tone-math.js",
+        "content/page-flags.js",
+        "content/theme-tone.js",
+        "content/app-flags-boot.js",
+        "content/docs-home-theme.js",
+        "content/rail-icons.js",
+        "content/rail-harvest.js",
+        "content/rail-collapse.js",
+        "content/rail-duotone.js",
+        "content/rail-monokai.js",
+        "content/app-rail.js",
+        "content/rail-tone.js",
+        "content/menu-icons.js",
+        "content/rail-apps-menu.js",
+        "content/rail-tooltip.js",
+        "content/rail-boot.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://calendar.proton.me/u/*/mail*"
+      ],
+      "all_frames": true,
+      "css": [
+        "tone-functions.css",
+        "palette-light.css",
+        "palette-dark.css",
+        "theme-dark-base.css",
+        "theme-dark.css",
+        "theme-darker.css",
+        "theme-black.css",
+        "muted-color.css",
+        "monokai-palette.css",
+        "muted-prominent.css",
+        "muted-text.css"
+      ],
+      "js": [
+        "shared/rail-catalog.js",
+        "shared/settings-store.js",
+        "shared/setting-controls.js",
+        "shared/tone-math.js",
+        "content/page-flags.js",
+        "content/theme-tone.js",
+        "content/app-flags-boot.js"
+      ],
+      "run_at": "document_start"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+/*
+ * Monokai palette for Two tone.
+ * While <html> carries data-pcs-palette="monokai" (Two tone on a theme with the Monokai palette, from
+ * content/page-flags.js), links take Monokai's green, sidebar counters its purple and the current-item marker its
+ * yellow, each at the muted token's lightness and a muted chroma. The accent stays the theme's red, and Proton's
+ * logo takes Monokai's cyan (shared/tone-math.js, PCS.MONOKAI_ICON_TURN). Rail icon colors are in rail-monokai.css.
+ * Globals: none. Monokai hues (OKLCH): green #a6e22e 127, purple #ae81ff 298, yellow #e6db74 103.
+ * Doc: docs/notes/monokai-palette.css.md
+ */
+
+/* More specific than muted-color.css, which it follows in manifest.json. */
+html[data-pcs-palette="monokai"][data-pcs-muted-color],
+html[data-pcs-palette="monokai"][data-pcs-muted-color] .ui-standard,
+html[data-pcs-palette="monokai"][data-pcs-muted-color] .ui-prominent {
+  --link-norm: oklch(from var(--pcs-mc-link) l 0.13 127) !important;
+  --link-hover: oklch(from var(--pcs-mc-link-hover) l 0.13 127) !important;
+  --link-active: oklch(from var(--pcs-mc-link-active) l 0.13 127) !important;
+  --navigation-item-count-background-color: oklch(from var(--pcs-mc-norm) calc(l + 0.1) 0.12 298) !important;
+  --navigation-item-count-text-color: oklch(from var(--pcs-mc-norm) clamp(0.2, (0.64 - l) * 1000, 1) 0 0) !important;
+  --navigation-current-item-marker-color: oklch(from var(--pcs-mc-norm) calc(l + 0.2) 0.1 103) !important;
+}

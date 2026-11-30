@@ -1,0 +1,222 @@
+/*
+ * Settings page styles.
+ * Side navigation, the page column with its title and cards, buttons, status lines and the footer, in the popup's
+ * dark palette. Colors turn with the Theme tab's color settings through tone-functions.css (settings/page-tone.js).
+ * Globals: CSS custom properties --st-* on :root.
+ * Doc: docs/notes/settings.css.md
+ */
+
+:root {
+  --st-bg: --pcs-tone-back(#0f0e13);
+  --st-side: --pcs-tone-back(#16151b);
+  --st-card: --pcs-tone-back(#16151b);
+  --st-hover: --pcs-tone-back(#1e1d24);
+  --st-text: --pcs-tone-back(#cfcdd6);
+  --st-text-weak: --pcs-tone-back(#8e8c97);
+  --st-accent: --pcs-tone(#6959a6);
+  --st-accent-hover: --pcs-tone(#7567ad);
+  /* Black or white, whichever reads on the accent */
+  --st-on-accent: oklch(from var(--st-accent) clamp(0.2, (0.74 - l) * 1000, 1) 0 0);
+  --st-knob: #e6e4ec;
+  --st-side-width: 230px;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-block-size: 100vh;
+  background: var(--st-bg);
+  color: var(--st-text);
+  font: 14px/1.5 InterVariable, Inter, system-ui, sans-serif;
+}
+
+/* Side navigation, fixed on the left */
+.st-side {
+  position: fixed;
+  inset-block: 0;
+  inset-inline-start: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  inline-size: var(--st-side-width);
+  padding: 16px 8px;
+  background: var(--st-side);
+}
+.st-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 10px 18px;
+  font-size: 18px;
+  font-weight: 600;
+}
+.st-brand img {
+  border-radius: 5px;
+}
+.st-nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  inline-size: 100%;
+  padding: 7px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--st-text-weak);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.st-nav:hover,
+.st-nav[aria-current="page"] {
+  background: var(--st-hover);
+  color: var(--st-text);
+}
+.st-nav-icon svg {
+  display: block;
+  inline-size: 14px;
+  block-size: 14px;
+}
+
+/* Page column, centered in the space beside the navigation */
+.st-main {
+  margin-inline-start: var(--st-side-width);
+  padding: 40px 32px 90px;
+}
+.st-head,
+.st-page {
+  max-inline-size: 700px;
+  margin-inline: auto;
+}
+.st-page[hidden] {
+  display: none;
+}
+.st-title {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 600;
+}
+.st-version {
+  margin: 2px 0 28px;
+  color: var(--st-text-weak);
+  font-size: 13px;
+}
+.st-card {
+  margin-block-end: 14px;
+  padding: 18px 20px;
+  border-radius: 12px;
+  background: var(--st-card);
+}
+.st-card h2 {
+  margin: 0 0 6px;
+  font-size: 16px;
+  font-weight: 600;
+}
+.st-card p {
+  margin: 0 0 12px;
+}
+.st-card p:last-child {
+  margin-block-end: 0;
+}
+.st-weak {
+  color: var(--st-text-weak);
+  font-size: 13px;
+}
+
+/* About: the extension's icon beside its name, version and description */
+.st-about {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+}
+.st-about-icon {
+  flex: none;
+  border-radius: 14px;
+}
+.st-link {
+  color: var(--st-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.st-link:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* Buttons: accent with black or white text, red while Reset waits for its second click */
+.st-btn {
+  display: inline-flex;
+  text-decoration: none;
+  align-items: center;
+  gap: 8px;
+  block-size: 34px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--st-accent);
+  color: var(--st-on-accent);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.st-btn:hover {
+  background: var(--st-accent-hover);
+}
+.st-btn-armed,
+.st-btn-armed:hover {
+  background: #b83a45;
+  color: #ffffff;
+}
+.st-btn:focus-visible,
+.st-nav:focus-visible {
+  outline: 2px solid var(--st-knob);
+  outline-offset: 2px;
+}
+.st-btn svg {
+  display: block;
+  inline-size: 14px;
+  block-size: 14px;
+}
+.st-status {
+  margin-block-start: 10px;
+  color: var(--st-text-weak);
+  font-size: 13px;
+}
+.st-status:empty {
+  display: none;
+}
+
+/* Footer along the bottom of the page column */
+.st-foot {
+  position: fixed;
+  inset-block-end: 0;
+  inset-inline: var(--st-side-width) 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+  background: var(--st-bg);
+  color: var(--st-text-weak);
+  font-size: 12px;
+}
+.st-foot a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--st-text-weak);
+  text-decoration: none;
+}
+.st-foot a:hover,
+.st-foot a:focus-visible {
+  color: var(--st-text);
+}
+.st-foot svg {
+  display: block;
+  inline-size: 12px;
+  block-size: 12px;
+}

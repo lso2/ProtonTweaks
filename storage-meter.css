@@ -1,0 +1,22 @@
+/*
+ * Storage meter section for the Proton Mail sidebar.
+ * Hides the storage meter and version line at the bottom of the sidebar (.app-infos) when <html> carries
+ * data-pcs-hide-storage-meter, and moves Proton's sidebar « and the app rail's » down into the freed space.
+ * Globals: none. The attribute is set by content/page-flags.js.
+ * Doc: docs/notes/storage-meter.css.md
+ */
+
+html[data-pcs-hide-storage-meter] .sidebar .app-infos {
+  display: none !important;
+}
+
+/* Proton holds its « wrapper 44px (mb-11) above the window bottom, level with the top of the meter section.
+   Without the meter it sits 8px from the bottom, the gap that separated it from the meter.
+   Proton's collapsed sidebar has no meter and places its » itself. */
+html[data-pcs-hide-storage-meter] .sidebar:not(.sidebar--collapsed) span:has(> .sidebar-collapse-button) {
+  margin-block-end: 0.5rem !important;
+}
+/* The collapsed rail's » mirrors Proton's « (app-rail.css), so it moves down with it. */
+html[data-pcs-hide-storage-meter][data-pcs-left-rail][data-pcs-rail-collapsed] #pcs-rail-expand {
+  inset-block-end: 0.5rem;
+}

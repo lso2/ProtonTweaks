@@ -1,0 +1,23 @@
+/*
+ * Compact header rows for the Proton Mail sidebar.
+ * Shrinks the More, Views, Folders and Labels header rows to 20px with 12px text
+ * when <html> carries data-pcs-compact-headers. Item rows keep the sidebar density.
+ * Globals: none. The attribute is set by content/page-flags.js.
+ * Doc: docs/notes/header-rows.css.md
+ */
+
+html[data-pcs-compact-headers] .sidebar .navigation-list .navigation-link-header-group,
+html[data-pcs-compact-headers] .sidebar .navigation-list .navigation-link-header-group-link {
+  block-size: 1.25rem !important;
+  min-block-size: 0 !important;
+  font-size: 0.75rem !important;
+}
+
+/* Add and settings icons on the Folders and Labels headers */
+html[data-pcs-compact-headers] .sidebar .navigation-list .navigation-link-header-group-control {
+  padding: 0.0625rem !important;
+}
+html[data-pcs-compact-headers] .sidebar .navigation-list .navigation-link-header-group-control svg {
+  inline-size: 0.75rem !important;
+  block-size: 0.75rem !important;
+}

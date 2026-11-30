@@ -1,0 +1,114 @@
+/*
+ * Proton Mail New message button as a square icon button.
+ * Moves New message into the logo bar as a 36px icon button when <html> carries data-pcs-compose-icon, or as a
+ * text button reading --pcs-compose-label with data-pcs-compose-label. data-pcs-compose-plus swaps the pen for a large
+ * plus, or puts a plus before the text (+ New). Proton's collapsed sidebar keeps its pen button.
+ * Globals: none. Reads --pcs-logo-bar and --pcs-logo-top from the density files (Proton's 60px bar at default
+ * density), --pcs-compose-label from content/page-flags.js, --pcs-compose-room from content/compose-room.js.
+ * Icons: Font Awesome Free 7.3.1 pen-to-square and plus, CC BY 4.0.
+ * Doc: docs/notes/compose-button.css.md
+ */
+
+/* Room for the compose button at the right end of the logo bar. Logo and button are centered between the sidebar
+   top and the first folder row: --pcs-logo-top is that row's distance below the bar plus 1px, for whole pixels. */
+html[data-pcs-compose-icon] .sidebar:not(.sidebar--collapsed) .logo-container {
+  align-items: center !important;
+  padding-block: var(--pcs-logo-top, 0.75rem) 0 !important;
+  padding-inline-end: 3.5rem !important;
+}
+html[data-pcs-compose-icon] .sidebar:not(.sidebar--collapsed) .logo-container > a {
+  min-inline-size: 0 !important;
+  flex-shrink: 1 !important;
+  overflow: hidden;
+}
+
+/* Wrapper is pulled up into the logo bar and shrinks to the button width */
+html[data-pcs-compose-icon] .sidebar:not(.sidebar--collapsed) .logo-container ~ div:has(> [data-testid="sidebar:compose"]) {
+  position: relative;
+  z-index: 1;
+  align-self: flex-end;
+  inline-size: auto !important;
+  block-size: var(--pcs-logo-bar, 3.75rem);
+  margin-block-start: calc(-1 * var(--pcs-logo-bar, 3.75rem)) !important;
+  padding: calc(var(--pcs-logo-top, 0.75rem) + (var(--pcs-logo-bar, 3.75rem) - var(--pcs-logo-top, 0.75rem) - 2.25rem) / 2)
+    1rem 0 0 !important;
+  line-height: 0;
+}
+
+/* Button */
+html[data-pcs-compose-icon] .sidebar:not(.sidebar--collapsed) .logo-container ~ div > [data-testid="sidebar:compose"] {
+  inline-size: 2.25rem !important;
+  block-size: 2.25rem !important;
+  min-inline-size: 0 !important;
+  padding: 0 !important;
+  border-radius: 0.5rem !important;
+  font-size: 0 !important;
+  line-height: 0 !important;
+  vertical-align: top;
+}
+html[data-pcs-compose-icon] .sidebar:not(.sidebar--collapsed) .logo-container ~ div > [data-testid="sidebar:compose"]::before {
+  content: "";
+  display: inline-block;
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+  vertical-align: middle;
+  background-color: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath d='M471.6 21.7c-21.9-21.9-57.3-21.9-79.2 0L368 46.1 465.9 144 490.3 119.6c21.9-21.9 21.9-57.3 0-79.2L471.6 21.7zm-299.2 220c-6.1 6.1-10.8 13.6-13.5 21.9l-29.6 88.8c-2.9 8.6-.6 18.1 5.8 24.6s15.9 8.7 24.6 5.8l88.8-29.6c8.2-2.7 15.7-7.4 21.9-13.5L432 177.9 334.1 80 172.4 241.7zM96 64C43 64 0 107 0 160L0 416c0 53 43 96 96 96l256 0c53 0 96-43 96-96l0-96c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 96c0 17.7-14.3 32-32 32L96 448c-17.7 0-32-14.3-32-32l0-256c0-17.7 14.3-32 32-32l96 0c17.7 0 32-14.3 32-32s-14.3-32-32-32L96 64z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath d='M471.6 21.7c-21.9-21.9-57.3-21.9-79.2 0L368 46.1 465.9 144 490.3 119.6c21.9-21.9 21.9-57.3 0-79.2L471.6 21.7zm-299.2 220c-6.1 6.1-10.8 13.6-13.5 21.9l-29.6 88.8c-2.9 8.6-.6 18.1 5.8 24.6s15.9 8.7 24.6 5.8l88.8-29.6c8.2-2.7 15.7-7.4 21.9-13.5L432 177.9 334.1 80 172.4 241.7zM96 64C43 64 0 107 0 160L0 416c0 53 43 96 96 96l256 0c53 0 96-43 96-96l0-96c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 96c0 17.7-14.3 32-32 32L96 448c-17.7 0-32-14.3-32-32l0-256c0-17.7 14.3-32 32-32l96 0c17.7 0 32-14.3 32-32s-14.3-32-32-32L96 64z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* Text button: "Compose" or the user's text in place of the icon. Compact: 28px tall, 12px text, 8px sides, on
+   Proton's logo's center line, no wider than the room beside the logo (--pcs-compose-room), which keeps its size.
+   The 4px top margin centers it in the 36px place of the icon button. */
+html[data-pcs-compose-label] .sidebar:not(.sidebar--collapsed) .logo-container ~ div > [data-testid="sidebar:compose"] {
+  inline-size: auto !important;
+  max-inline-size: var(--pcs-compose-room, 4.75rem);
+  block-size: 1.75rem !important;
+  margin-block-start: 0.25rem !important;
+  padding: 0 0.5rem !important;
+}
+html[data-pcs-compose-label] .sidebar:not(.sidebar--collapsed) .logo-container ~ div > [data-testid="sidebar:compose"]::before {
+  content: var(--pcs-compose-label);
+  inline-size: auto;
+  block-size: auto;
+  max-inline-size: calc(var(--pcs-compose-room, 4.75rem) - 1rem);
+  overflow: hidden;
+  background-color: transparent;
+  -webkit-mask: none;
+  mask: none;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.75rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: top;
+}
+
+/* Plus: a plus in place of the 18px pen, in the same 36px button. At 20px its drawn part matches the pen's. */
+html[data-pcs-compose-plus]:not([data-pcs-compose-label]) .sidebar:not(.sidebar--collapsed) .logo-container ~ div > [data-testid="sidebar:compose"]::before {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 448 512'%3E%3Cpath d='M256 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 160-160 0c-17.7 0-32 14.3-32 32s14.3 32 32 32l160 0 0 160c0 17.7 14.3 32 32 32s32-14.3 32-32l0-160 160 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-160 0 0-160z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 448 512'%3E%3Cpath d='M256 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 160-160 0c-17.7 0-32 14.3-32 32s14.3 32 32 32l160 0 0 160c0 17.7 14.3 32 32 32s32-14.3 32-32l0-160 160 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-160 0 0-160z'/%3E%3C/svg%3E");
+}
+
+/* + New: a 14px plus before the 12px text, both centered on the button's 28px line */
+html[data-pcs-compose-plus][data-pcs-compose-label] .sidebar:not(.sidebar--collapsed) .logo-container ~ div > [data-testid="sidebar:compose"]::before {
+  content: "";
+  inline-size: 0.875rem;
+  block-size: 0.875rem;
+  margin-inline-end: 0.25rem;
+  background-color: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 448 512'%3E%3Cpath d='M256 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 160-160 0c-17.7 0-32 14.3-32 32s14.3 32 32 32l160 0 0 160c0 17.7 14.3 32 32 32s32-14.3 32-32l0-160 160 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-160 0 0-160z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 448 512'%3E%3Cpath d='M256 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 160-160 0c-17.7 0-32 14.3-32 32s14.3 32 32 32l160 0 0 160c0 17.7 14.3 32 32 32s32-14.3 32-32l0-160 160 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-160 0 0-160z'/%3E%3C/svg%3E") center / contain no-repeat;
+  vertical-align: middle;
+}
+html[data-pcs-compose-plus][data-pcs-compose-label] .sidebar:not(.sidebar--collapsed) .logo-container ~ div > [data-testid="sidebar:compose"]::after {
+  content: var(--pcs-compose-label);
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.75rem;
+  white-space: nowrap;
+  vertical-align: middle;
+}

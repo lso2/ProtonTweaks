@@ -1,0 +1,21 @@
+/*
+ * Side panels inside the mail list.
+ * While <html> carries data-pcs-panel-inside (content/panel-inside.js), Proton's side panel sits in the mail section,
+ * under the toolbar and category tabs, at that section's right edge, without its lifted shadow, and the section's
+ * rows end at the panel's left edge. Proton's small layout (42.5em and under) keeps its own full-window panel.
+ * Globals: none. Reads --pcs-panel-top, --pcs-panel-right and --pcs-panel-bottom, and Proton's --drawer-width.
+ * Doc: docs/notes/panel-inside.css.md
+ */
+
+@media (min-width: 42.51em) {
+  html[data-pcs-panel-inside] aside.drawer-app {
+    position: absolute !important;
+    inset-block: var(--pcs-panel-top, 0) var(--pcs-panel-bottom, 0) !important;
+    inset-inline-end: var(--pcs-panel-right, 0) !important;
+    block-size: auto !important;
+    box-shadow: none !important;
+  }
+  html[data-pcs-panel-inside] [data-pcs-panel-content] {
+    padding-inline-end: var(--drawer-width, 18.75rem) !important;
+  }
+}

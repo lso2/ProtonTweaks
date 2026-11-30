@@ -1,0 +1,35 @@
+/*
+ * Per-app Monokai rail icon colors.
+ * Sets --pcs-item-filter on rail items, which app-rail.css uses in place of the theme's scale.
+ * Applies while <html> has data-pcs-rail-monokai: Side Rail Icon colors is Monokai.
+ * Globals: none. Filters come from content/rail-monokai.js; the flag from content/page-flags.js.
+ * Doc: docs/notes/rail-monokai.css.md
+ */
+
+/* Both VPN items keep the theme's own muted scale. */
+html[data-pcs-rail-monokai] #pcs-app-rail :is([data-pcs-rail-item="vpn"], [data-pcs-rail-item="panel-vpn"]) {
+  --pcs-item-filter: var(--pcs-rail-filter);
+}
+html[data-pcs-rail-monokai] #pcs-app-rail :is([data-pcs-rail-item="mail"], [data-pcs-rail-item="meet"]) {
+  --pcs-item-filter: url(#pcs-rail-monokai-violet);
+}
+html[data-pcs-rail-monokai] #pcs-app-rail :is([data-pcs-rail-item="calendar"], [data-pcs-rail-item="panel-calendar"],
+  [data-pcs-rail-item="sheets"], [data-pcs-rail-item="panel-referral"]) {
+  --pcs-item-filter: url(#pcs-rail-monokai-green);
+}
+html[data-pcs-rail-monokai] #pcs-app-rail [data-pcs-rail-item="drive"] {
+  --pcs-item-filter: url(#pcs-rail-monokai-blue);
+}
+html[data-pcs-rail-monokai] #pcs-app-rail [data-pcs-rail-item="docs"] {
+  --pcs-item-filter: url(#pcs-rail-monokai-pink);
+}
+html[data-pcs-rail-monokai] #pcs-app-rail [data-pcs-rail-item="lumo"] {
+  --pcs-item-filter: url(#pcs-rail-monokai-purple);
+}
+html[data-pcs-rail-monokai] #pcs-app-rail [data-pcs-rail-item="panel-contacts"] {
+  --pcs-item-filter: url(#pcs-rail-monokai-orange);
+}
+html[data-pcs-rail-monokai] #pcs-app-rail :is([data-pcs-rail-item="pass"], [data-pcs-rail-item="wallet"],
+  [data-pcs-rail-item="panel-security"]) {
+  --pcs-item-filter: url(#pcs-rail-monokai-teal);
+}

@@ -1,0 +1,329 @@
+/*
+ * App rail styles.
+ * Hides Proton's right rail, moves the page right by the rail width, and styles the compact left rail
+ * when <html> carries data-pcs-left-rail, in a larger size with data-pcs-large-rail-icons, and
+ * collapsed to a » button with data-pcs-rail-collapsed. Places Proton's applications button over the rail's top slot,
+ * and keeps the applications menu invisible while it is read.
+ * Globals: --pcs-rail-width, --pcs-rail-button, --pcs-rail-icon on <html>. data-pcs-left-rail,
+ *          data-pcs-rail-apps-button, data-pcs-large-rail-icons, data-pcs-rail-collapsed are set by content/page-flags.js,
+ *          data-pcs-reading-apps by content/rail-harvest.js.
+ * Doc: docs/notes/app-rail.css.md
+ */
+
+#pcs-app-rail {
+  display: none;
+}
+
+/* Sizes: 36px rail, 28px buttons, 20px icons. Large: 48px rail, 40px buttons, 28px icons. */
+html[data-pcs-left-rail] {
+  --pcs-rail-width: 2.25rem;
+  --pcs-rail-button: 1.75rem;
+  --pcs-rail-icon: 1.25rem;
+}
+html[data-pcs-left-rail][data-pcs-large-rail-icons] {
+  --pcs-rail-width: 3rem;
+  --pcs-rail-button: 2.5rem;
+  --pcs-rail-icon: 1.75rem;
+}
+
+/* Proton's right rail and its » show/hide control */
+html[data-pcs-left-rail] nav.drawer-sidebar,
+html[data-pcs-left-rail] .drawer-visibility-control {
+  display: none !important;
+}
+html[data-pcs-left-rail] body {
+  padding-inline-start: var(--pcs-rail-width) !important;
+}
+
+html[data-pcs-left-rail] #pcs-app-rail {
+  position: fixed;
+  inset-block: 0;
+  inset-inline-start: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  inline-size: var(--pcs-rail-width);
+  padding-block: 0.75rem;
+  overflow-x: hidden;
+  overflow-y: auto;
+  /* A visible scrollbar takes 10px of the rail width and pushes the 40px Large buttons past the edge. */
+  scrollbar-width: none;
+  /* Proton's sidebar color 0.02 darker in OKLab lightness: the rail follows the sidebar in every theme with a subtle edge. */
+  background-color: oklab(from var(--sidebar-background-color, var(--background-norm)) calc(l - 0.02) a b);
+}
+
+/* Buttons */
+#pcs-app-rail .pcs-rail-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  inline-size: var(--pcs-rail-button);
+  block-size: var(--pcs-rail-button);
+  padding: 0;
+  border: 0;
+  border-radius: 0.375rem;
+  background: transparent;
+  cursor: pointer;
+}
+#pcs-app-rail .pcs-rail-btn:hover {
+  background-color: var(--interaction-default-hover);
+}
+#pcs-app-rail .pcs-rail-btn:focus-visible {
+  outline: 2px solid var(--pcs-mc-norm-2);
+  outline-offset: 1px;
+}
+
+/* Icons in Proton's colors. --pcs-icon-scale is set from the catalog's iconScale. */
+#pcs-app-rail .pcs-rail-img {
+  inline-size: var(--pcs-rail-icon);
+  block-size: var(--pcs-rail-icon);
+  transform: scale(var(--pcs-icon-scale, 1));
+}
+
+/* APPS and PANES labels above a group's icons */
+#pcs-app-rail .pcs-rail-label {
+  inline-size: 100%;
+  padding-block: 0.25rem 0.125rem;
+  color: var(--text-hint);
+  font-size: 0.5625rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* Second group, pushed to the bottom with the « button */
+#pcs-app-rail .pcs-rail-bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  margin-block-start: auto;
+  padding-block-start: 0.25rem;
+}
+
+/* Proton applications button (the four squares in Proton's logo bar) over the rail's top slot.
+   The button stays in Proton's markup, so Proton's menu still opens from it. The slot stays at the top while the rail scrolls. */
+#pcs-app-rail .pcs-rail-apps-slot {
+  /* Sticky offsets count from inside the rail's 12px top padding, so -12px holds the slot at the rail's top edge. */
+  position: sticky;
+  inset-block-start: -0.75rem;
+  z-index: 1;
+  flex: none;
+  box-sizing: border-box;
+  inline-size: 100%;
+  block-size: calc(0.75rem + var(--pcs-rail-button));
+  margin-block-start: -0.75rem;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-block-end: calc((var(--pcs-rail-button) - var(--pcs-rail-icon)) / 2);
+  border: 0;
+  background-color: inherit;
+  color: var(--text-weak);
+  font: inherit;
+  cursor: pointer;
+}
+#pcs-app-rail .pcs-rail-apps-slot:hover,
+#pcs-app-rail .pcs-rail-apps-slot[aria-expanded="true"] {
+  color: var(--text-norm);
+}
+#pcs-app-rail .pcs-rail-apps-slot:focus-visible {
+  outline: 2px solid var(--pcs-mc-norm-2);
+  outline-offset: -2px;
+}
+/* Same size and place as Proton's icon in its button above it */
+#pcs-app-rail .pcs-rail-apps-glyph {
+  inline-size: var(--pcs-rail-icon);
+  block-size: var(--pcs-rail-icon);
+  fill: currentColor;
+}
+/* Proton's .sidebar has contain: content, which makes it the box fixed descendants are placed in and clips them to it.
+   Without it, position: relative keeps Proton's absolutely placed « in the sidebar. Below 54.375em Proton makes the
+   sidebar a fixed drawer, so that width keeps Proton's position. */
+html[data-pcs-left-rail][data-pcs-rail-apps-button]:not([data-pcs-rail-collapsed]) .sidebar:has(.logo-container .apps-dropdown-button) {
+  contain: none !important;
+}
+@media not all and (max-width: 54.375em) {
+  html[data-pcs-left-rail][data-pcs-rail-apps-button]:not([data-pcs-rail-collapsed]) .sidebar:has(.logo-container .apps-dropdown-button) {
+    position: relative;
+  }
+}
+html[data-pcs-left-rail][data-pcs-rail-apps-button]:not([data-pcs-rail-collapsed]) .logo-container > div:has(> .apps-dropdown-button) {
+  position: fixed;
+  inset-block-start: 0.75rem;
+  inset-inline-start: calc((var(--pcs-rail-width) - var(--pcs-rail-button)) / 2);
+  z-index: 4;
+  inline-size: var(--pcs-rail-button) !important;
+  block-size: var(--pcs-rail-button) !important;
+}
+html[data-pcs-left-rail][data-pcs-rail-apps-button]:not([data-pcs-rail-collapsed]) .logo-container .apps-dropdown-button {
+  inline-size: 100%;
+  block-size: 100%;
+}
+html[data-pcs-left-rail][data-pcs-rail-apps-button]:not([data-pcs-rail-collapsed]) .logo-container .apps-dropdown-button svg {
+  inline-size: var(--pcs-rail-icon);
+  block-size: var(--pcs-rail-icon);
+}
+
+/* Muted color: Proton's icon through the theme's duotone filter (content/rail-duotone.js), picked in palette-*.css */
+/* --pcs-icon-lift (content/app-rail.js, from mutedLift in the catalog) brightens a dark logo before the scale.
+   A custom accent or the Side Rail Solid sliders (data-pcs-rail-tone) swap in the toned copy of the scale from
+   content/rail-tone.js.
+   --pcs-item-filter (rail-monokai.css) gives one rail item its own scale. */
+#pcs-app-rail .pcs-rail-duotone {
+  filter: var(--pcs-icon-lift, ) var(--pcs-item-filter, var(--pcs-rail-filter));
+}
+#pcs-app-rail .pcs-rail-btn:hover .pcs-rail-duotone {
+  filter: var(--pcs-icon-lift, ) var(--pcs-item-filter, var(--pcs-rail-filter)) brightness(1.15);
+}
+html:is([data-pcs-custom-color], [data-pcs-rail-tone]) #pcs-app-rail .pcs-rail-duotone {
+  filter: var(--pcs-icon-lift, ) var(--pcs-item-filter, url(#pcs-rail-duotone-tone));
+}
+html:is([data-pcs-custom-color], [data-pcs-rail-tone]) #pcs-app-rail .pcs-rail-btn:hover .pcs-rail-duotone {
+  filter: var(--pcs-icon-lift, ) var(--pcs-item-filter, url(#pcs-rail-duotone-tone)) brightness(1.15);
+}
+#pcs-app-rail .pcs-rail-defs {
+  position: absolute;
+  inline-size: 0;
+  block-size: 0;
+}
+
+/* Fallback glyphs until Proton's icon has been read */
+#pcs-app-rail .pcs-rail-mask {
+  inline-size: var(--pcs-rail-icon);
+  block-size: var(--pcs-rail-icon);
+  background-color: var(--pcs-mc-norm);
+  -webkit-mask: var(--pcs-icon) center / contain no-repeat;
+  mask: var(--pcs-icon) center / contain no-repeat;
+}
+#pcs-app-rail .pcs-rail-btn:hover .pcs-rail-mask {
+  background-color: var(--pcs-mc-norm-2);
+}
+
+/* « at the bottom of the rail, » at the bottom-left while the rail is collapsed.
+   The » sits 44px from the bottom and 8px from the edge, mirroring Proton's own sidebar « button. */
+#pcs-app-rail .pcs-rail-collapse {
+  color: var(--text-weak);
+}
+#pcs-app-rail .pcs-rail-collapse:hover,
+#pcs-rail-expand:hover {
+  color: var(--text-norm);
+}
+.pcs-rail-chevron {
+  inline-size: 1rem;
+  block-size: 1rem;
+  fill: currentColor;
+}
+#pcs-rail-expand {
+  display: none;
+}
+html[data-pcs-left-rail][data-pcs-rail-collapsed] #pcs-app-rail {
+  display: none;
+}
+html[data-pcs-left-rail][data-pcs-rail-collapsed] {
+  --pcs-rail-width: 0px;
+}
+html[data-pcs-left-rail][data-pcs-rail-collapsed] #pcs-rail-expand {
+  position: fixed;
+  inset-block-end: 2.75rem;
+  inset-inline-start: 0.5rem;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 1.5625rem;
+  block-size: 1.5625rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.375rem;
+  background: transparent;
+  color: var(--text-weak);
+  cursor: pointer;
+}
+#pcs-rail-expand:hover {
+  background-color: var(--interaction-default-hover);
+}
+#pcs-rail-expand .pcs-rail-chevron {
+  transform: scaleX(-1);
+}
+/* Proton's collapsed sidebar holds its » 8px from the bottom, so the rail's » matches it there.
+   Same specificity as the storage-meter.css rule and later in manifest.json. */
+html[data-pcs-left-rail][data-pcs-rail-collapsed]:has(.sidebar--collapsed) #pcs-rail-expand {
+  inset-block-end: 0.5rem;
+}
+
+/* Tooltip for rail controls (content/rail-tooltip.js) in Proton's tooltip colors, text size, padding and corners.
+   Placed right of the control with its pointer at the control's edge, above Proton's own tooltips (z-index 1100).
+   It has no transition, so it shows the moment the pointer arrives. */
+#pcs-rail-tooltip {
+  position: fixed;
+  top: var(--pcs-tip-y);
+  left: calc(var(--pcs-tip-x) + 0.625rem);
+  z-index: 1101;
+  max-inline-size: 14.5em;
+  padding: 0.5em 0.75em;
+  border-radius: var(--border-radius-md, 0.5rem);
+  background-color: var(--tooltip-background-color);
+  color: var(--tooltip-text-color);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+#pcs-rail-tooltip::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 100%;
+  inline-size: 0.375rem;
+  block-size: 0.75rem;
+  background-color: inherit;
+  clip-path: polygon(100% 0, 0 50%, 100% 100%);
+  transform: translateY(-50%);
+}
+
+/* Notification marker from Proton's right rail, in the theme accent (Proton's is orange #ff9900) */
+#pcs-app-rail .pcs-rail-dot {
+  position: absolute;
+  inset-block-start: 0.125rem;
+  inset-inline-end: 0.125rem;
+  inline-size: 0.4375rem;
+  block-size: 0.4375rem;
+  border-radius: 50%;
+  background-color: var(--primary);
+}
+
+/* Proton's applications menu while content/rail-harvest.js reads it (the rail's own menu stays visible) */
+html[data-pcs-reading-apps] .apps-dropdown:not(#pcs-rail-apps-menu) {
+  visibility: hidden !important;
+}
+
+/* Applications menu of the apps slot in Proton's small-window layout (content/rail-apps-menu.js). Proton's dropdown
+   classes give the menu, the 3-column grid and the tiles; the icons get the 36px of Proton's logos there.
+   The position repeats Proton's .dropdown rule, so the menu stays beside the rail on every Proton page. */
+#pcs-rail-apps-menu {
+  position: fixed;
+  top: var(--top);
+  left: var(--left);
+  z-index: 900;
+}
+#pcs-rail-apps-menu .pcs-rail-img,
+#pcs-rail-apps-menu .pcs-rail-mask {
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+}
+#pcs-rail-apps-menu .pcs-rail-img {
+  transform: scale(var(--pcs-icon-scale, 1));
+}
+#pcs-rail-apps-menu .pcs-rail-mask {
+  background-color: var(--pcs-mc-norm);
+  -webkit-mask: var(--pcs-icon) center / contain no-repeat;
+  mask: var(--pcs-icon) center / contain no-repeat;
+}

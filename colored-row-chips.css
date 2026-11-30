@@ -1,0 +1,19 @@
+/*
+ * Official chips inside color-filled message rows on dark backgrounds.
+ * Unread rows (with Color unread rows on) and checked rows (with Color unread rows or Muted color on) show the
+ * Official chip as a light chip with light text, in place of Proton's dark chip with colored text.
+ * Globals: none. The attributes are set by Proton and content/page-flags.js.
+ * Doc: docs/notes/colored-row-chips.css.md
+ */
+
+/* Light themes keep Proton's chip: their unread tint is light, and Proton styles chips on checked rows itself. */
+:where([data-theme-mode="dark"], [data-pcs-theme]):where([data-pcs-color-unread-rows]) .item-container.unread .label-proton-badge,
+:where([data-theme-mode="dark"], [data-pcs-theme]):where([data-pcs-color-unread-rows]) .item-container.unread .label-proton-badge-text,
+:where([data-theme-mode="dark"], [data-pcs-theme]):where([data-pcs-color-unread-rows], [data-pcs-muted-color]) .item-container.item-is-selected .label-proton-badge,
+:where([data-theme-mode="dark"], [data-pcs-theme]):where([data-pcs-color-unread-rows], [data-pcs-muted-color]) .item-container.item-is-selected .label-proton-badge-text {
+  color: #f0eff4 !important;
+}
+:where([data-theme-mode="dark"], [data-pcs-theme]):where([data-pcs-color-unread-rows]) .item-container.unread .label-proton-badge,
+:where([data-theme-mode="dark"], [data-pcs-theme]):where([data-pcs-color-unread-rows], [data-pcs-muted-color]) .item-container.item-is-selected .label-proton-badge {
+  background-color: rgba(255, 255, 255, 0.16) !important;
+}

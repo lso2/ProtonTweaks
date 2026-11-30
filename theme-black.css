@@ -1,0 +1,73 @@
+/*
+ * Black theme set for Proton Mail (Brightness Black).
+ * Replaces the backgrounds, borders, fields and neutral hovers with pure black and neutral greys when <html> carries
+ * data-pcs-theme="black". Text and the rest of the dark set are in theme-dark-base.css.
+ * Globals: none. The attribute is set by content/page-flags.js.
+ * Colors go through --pcs-tone-back() (tone-functions.css) for the background settings.
+ * Doc: docs/notes/theme-black.css.md
+ */
+
+/* Same specificity as theme-darker.css and later in manifest.json, so these values win for Black. */
+[data-pcs-theme="black"],
+[data-pcs-theme="black"] .ui-standard,
+[data-pcs-theme="black"] .ui-prominent {
+  /* Backgrounds */
+  --background-lowered: --pcs-tone-back(#000000) !important;
+  --background-norm: --pcs-tone-back(#000000) !important;
+  --background-elevated: --pcs-tone-back(#0b0b0b) !important;
+  --background-weak: --pcs-tone-back(#141414) !important;
+  --background-strong: --pcs-tone-back(#222222) !important;
+  --optional-background-lowered: --pcs-tone-back(#000000) !important;
+  --optional-background-elevated: --pcs-tone-back(#0b0b0b) !important;
+  --backdrop-norm: --pcs-tone-back(rgba(0, 0, 0, 0.7)) !important;
+
+  /* Borders */
+  --border-weak: --pcs-tone-back(#1a1a1a) !important;
+  --border-norm: --pcs-tone-back(#2a2a2a) !important;
+
+  /* Neutral interaction */
+  --interaction-default: transparent !important;
+  --interaction-default-hover: --pcs-tone-back(rgba(90, 90, 90, 0.22)) !important;
+  --interaction-default-active: --pcs-tone-back(rgba(90, 90, 90, 0.38)) !important;
+  --interaction-weak: --pcs-tone-back(#2a2a2a) !important;
+  --interaction-weak-hover: --pcs-tone-back(#363636) !important;
+  --interaction-weak-active: --pcs-tone-back(#444444) !important;
+  --interaction-weak-major-1: --pcs-tone-back(#363636) !important;
+  --interaction-weak-major-2: --pcs-tone-back(#444444) !important;
+  --interaction-weak-major-3: --pcs-tone-back(#525252) !important;
+  --interaction-weak-minor-1: --pcs-tone-back(#101010) !important;
+  --interaction-weak-minor-2: --pcs-tone-back(#080808) !important;
+
+  /* Fields */
+  --field-norm: --pcs-tone-back(#3a3a3a) !important;
+  --field-hover: --pcs-tone-back(#444444) !important;
+  --field-disabled: --pcs-tone-back(#222222) !important;
+  --field-background-color: --pcs-tone-back(#000000) !important;
+  --field-hover-background-color: --pcs-tone-back(#000000) !important;
+  --field-focus-background-color: --pcs-tone-back(#000000) !important;
+  --field-disabled-background-color: --pcs-tone-back(#000000) !important;
+
+  /* App areas */
+  --header-background-color: --pcs-tone-back(#000000) !important;
+  --sidebar-background-color: --pcs-tone-back(#000000) !important;
+  --toolbar-background-color: --pcs-tone-back(#000000) !important;
+  --toolbar-border-bottom-color: --pcs-tone-back(#1a1a1a) !important;
+  --toolbar-separator-color: --pcs-tone-back(#2a2a2a) !important;
+  --modal-background-color: --pcs-tone-back(#000000) !important;
+  --select-background-color: --pcs-tone-back(#000000) !important;
+  --file-preview-background-color: --pcs-tone-back(#000000) !important;
+  --email-message-view-background-color: --pcs-tone-back(#000000) !important;
+  --email-message-view-comfort-background-color: --pcs-tone-back(#000000) !important;
+  --scrollbar-thumb-color: --pcs-tone-back(#2a2a2a) !important;
+  --optional-scrollbar-thumb-color: --pcs-tone-back(#2a2a2a) !important;
+
+  /* Sidebar current item */
+  --navigation-current-item-background-color: --pcs-tone-back(rgba(90, 90, 90, 0.28)) !important;
+
+  /* Message list */
+  --email-item-read-background-color: --pcs-tone-back(#000000) !important;
+  --email-item-unread-background-color: --pcs-tone-back(#0b0b0b) !important;
+  --email-item-read-icon-background-color: --pcs-tone-back(#222222) !important;
+  --email-item-unread-icon-background-color: --pcs-tone-back(#222222) !important;
+  --item-checkbox-background-color: --pcs-tone-back(#222222) !important;
+}

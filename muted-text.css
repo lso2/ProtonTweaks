@@ -1,0 +1,84 @@
+/*
+ * Muted text for Proton Mail.
+ * Replaces Proton's text variables with a softer scale when <html> carries data-pcs-muted-text: an off-white
+ * scale on dark backgrounds, and a soft dark scale on light Proton themes. Works with every other switch.
+ * Globals: none. The attributes are set by Proton and content/page-flags.js. Loads after muted-color.css.
+ * Text colors go through --pcs-tone-text() and the rest through --pcs-tone-back() (tone-functions.css), so the
+ * background Hue and Saturation and Text brightness apply.
+ * Doc: docs/notes/muted-text.css.md
+ */
+
+/* Light Proton themes (Default card). Proton declares text on :root, .ui-standard and .ui-prominent. */
+[data-pcs-muted-text]:where([data-theme-mode="light"]:not([data-pcs-theme])),
+[data-pcs-muted-text]:where([data-theme-mode="light"]:not([data-pcs-theme])) .ui-standard,
+[data-pcs-muted-text]:where([data-theme-mode="light"]:not([data-pcs-theme])) .ui-prominent {
+  /* Body text */
+  --text-norm: --pcs-tone-text(#34333b) !important;
+  --text-weak: --pcs-tone-text(#6b6973) !important;
+  --text-hint: --pcs-tone-text(#9c9aa2) !important;
+  --text-disabled: --pcs-tone-text(#c6c4cb) !important;
+  --text-invert: --pcs-tone-back(#f4f3f7) !important;
+  --background-invert: --pcs-tone-back(#34333b) !important;
+  /* Message list, toolbar and panels */
+  --email-item-read-text-color: --pcs-tone-text(#4f4e56) !important;
+  --optional-email-item-read-text-color: --pcs-tone-text(#4f4e56) !important;
+  --email-item-unread-text-color: --pcs-tone-text(#34333b) !important;
+  --email-item-selected-text-color: --pcs-tone-back(#f4f3f7) !important;
+  --navigation-current-item-text-color: --pcs-tone-text(#34333b) !important;
+  --toolbar-text-color: --pcs-tone-text(#34333b) !important;
+  --modal-text-color: --pcs-tone-text(#34333b) !important;
+  --file-preview-text-color: --pcs-tone-text(#34333b) !important;
+  /* Fields */
+  --field-text-color: --pcs-tone-text(#34333b) !important;
+  --field-focus-text-color: --pcs-tone-text(#34333b) !important;
+  --field-hover-text-color: --pcs-tone-text(#34333b) !important;
+  --field-placeholder-color: --pcs-tone-text(#9c9aa2) !important;
+  --field-disabled-text-color: --pcs-tone-text(#c6c4cb) !important;
+  /* Text on color and gray fills (buttons, counters, selection) */
+  --interaction-norm-contrast: --pcs-tone-back(#f4f3f7) !important;
+  --interaction-weak-contrast: --pcs-tone-back(#34333b) !important;
+  --primary-contrast: --pcs-tone-back(#f4f3f7) !important;
+  --selection-text-color: --pcs-tone-back(#f4f3f7) !important;
+}
+
+/* Dark backgrounds, and the dark sidebars inside Proton's Proton, Classic and Legacy themes.
+   Same specificity as the rule above and later, so a dark sidebar gets these values. */
+[data-pcs-muted-text]:where([data-theme-mode="dark"], [data-pcs-theme]),
+[data-pcs-muted-text]:where([data-theme-mode="dark"], [data-pcs-theme]) .ui-standard,
+[data-pcs-muted-text]:where([data-theme-mode="dark"], [data-pcs-theme]) .ui-prominent,
+[data-pcs-muted-text]:where([data-theme-name="Proton"], [data-theme-name="Classic"], [data-theme-name="Legacy"]) .ui-prominent {
+  /* Body text */
+  --text-norm: --pcs-tone-text(#cfcdd6) !important;
+  --text-weak: --pcs-tone-text(#8e8c97) !important;
+  --text-hint: --pcs-tone-text(#64626c) !important;
+  --text-disabled: --pcs-tone-text(#4a4852) !important;
+  --text-invert: --pcs-tone-back(#0f0e13) !important;
+  --background-invert: --pcs-tone-back(#cfcdd6) !important;
+  /* Message list, toolbar and panels */
+  --email-item-read-text-color: --pcs-tone-text(#8e8c97) !important;
+  --optional-email-item-read-text-color: --pcs-tone-text(#8e8c97) !important;
+  --email-item-unread-text-color: --pcs-tone-text(#cfcdd6) !important;
+  --email-item-selected-text-color: --pcs-tone-back(#e6e4ec) !important;
+  --navigation-current-item-text-color: --pcs-tone-text(#cfcdd6) !important;
+  --toolbar-text-color: --pcs-tone-text(#cfcdd6) !important;
+  --modal-text-color: --pcs-tone-text(#cfcdd6) !important;
+  --file-preview-text-color: --pcs-tone-text(#cfcdd6) !important;
+  --mini-calendar-today-color: --pcs-tone-back(#cfcdd6) !important;
+  --optional-mini-calendar-today-color: --pcs-tone-back(#cfcdd6) !important;
+  /* Fields */
+  --field-text-color: --pcs-tone-text(#cfcdd6) !important;
+  --field-focus-text-color: --pcs-tone-text(#cfcdd6) !important;
+  --field-hover-text-color: --pcs-tone-text(#cfcdd6) !important;
+  --field-placeholder-color: --pcs-tone-text(#64626c) !important;
+  --field-disabled-text-color: --pcs-tone-text(#4a4852) !important;
+  /* Text on color and gray fills (buttons, counters, selection) */
+  --interaction-norm-contrast: --pcs-tone-back(#e6e4ec) !important;
+  --interaction-weak-contrast: --pcs-tone-back(#e6e4ec) !important;
+  --primary-contrast: --pcs-tone-back(#e6e4ec) !important;
+  --selection-text-color: --pcs-tone-back(#e6e4ec) !important;
+}
+
+/* Same specificity as the muted-color.css badge rule, so the later load order in manifest.json wins. */
+[data-pcs-muted-text]:where([data-theme-mode="dark"], [data-pcs-theme]) a.tab-container[role="tab"] .tab-badge {
+  color: #cfcdd6 !important;
+}

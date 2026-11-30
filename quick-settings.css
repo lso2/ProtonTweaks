@@ -1,0 +1,17 @@
+/*
+ * Styles for the Proton Tweaks additions to Proton's quick settings panel.
+ * Shows the density preset in use as the value of Proton's Density select. Rows, selects, menus, toggles and the
+ * Custom theme tile otherwise use Proton's own classes.
+ * Globals: none. content/quick-settings-density.js sets data-pcs-density-preset and the data-pcs-density-label text.
+ * Doc: docs/notes/quick-settings.css.md
+ */
+
+[data-pcs-density-label] {
+  display: none;
+}
+[data-pcs-density-preset] > [data-pcs-density-label] {
+  display: block;
+}
+[data-pcs-density-preset] > [id^="select-value"] {
+  display: none;
+}

@@ -1,0 +1,16 @@
+/*
+ * Category tab text mode for Proton Mail.
+ * Hides the Primary, Social, Promotions, Newsletters, Transactions and Updates tab text
+ * when <html> carries data-pcs-hide-category-text. Icons and counts stay.
+ * Globals: none. The attribute is set by content/page-flags.js.
+ * Doc: docs/notes/category-labels.css.md
+ */
+
+html[data-pcs-hide-category-text] a.tab-container[role="tab"] .tab-text,
+html[data-pcs-hide-category-text] a.tab-container[role="tab"] .tab-label-ghost {
+  display: none !important;
+}
+html[data-pcs-hide-category-text] a.tab-container[role="tab"] {
+  grid-template-columns: auto auto !important;
+  padding-inline: 0.75rem !important;
+}

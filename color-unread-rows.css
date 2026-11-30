@@ -1,0 +1,18 @@
+/*
+ * Color unread rows for Proton Mail.
+ * Fills unread message rows with the muted version of the current Proton theme's color when <html> carries
+ * data-pcs-color-unread-rows: a dark fill with soft white text on dark backgrounds, a light tint with the theme's text
+ * on light themes. The rows are the same with Muted color on or off.
+ * Strength: --pcs-unread-mix fades the fill into the page background, --pcs-unread-boost raises its chroma.
+ * Globals: none. Tokens are in palette-*.css, the attributes and the strength variables are set by content/page-flags.js.
+ * Doc: docs/notes/color-unread-rows.css.md
+ */
+
+/* Loads after theme-darker.css and muted-text.css, so at the same specificity these row colors win. */
+[data-pcs-color-unread-rows],
+[data-pcs-color-unread-rows] .ui-standard,
+[data-pcs-color-unread-rows] .ui-prominent {
+  --email-item-unread-background-color: color-mix(in oklab, oklab(from var(--pcs-mrow-fill) l calc(a * var(--pcs-unread-boost, 1)) calc(b * var(--pcs-unread-boost, 1)))
+    var(--pcs-unread-mix, 100%), var(--background-norm)) !important;
+  --email-item-unread-text-color: var(--pcs-mrow-text) !important;
+}

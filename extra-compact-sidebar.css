@@ -1,0 +1,71 @@
+/*
+ * Proton Mail sidebar density: Extra compact.
+ * 24px rows, 13px text, 8px side padding and 4px section gaps in the left sidebar when <html> carries
+ * data-pcs-sidebar-density="extra".
+ * Globals: CSS custom properties --pcs-logo-bar, --pcs-logo-bottom, --pcs-logo-top and --pcs-row on .sidebar. The attribute is set by content/page-flags.js.
+ * Doc: docs/notes/extra-compact-sidebar.css.md
+ */
+
+html[data-pcs-sidebar-density="extra"] .sidebar {
+  --pcs-logo-bar: 2.875rem;
+  --pcs-logo-bottom: 0.125rem;
+  --pcs-logo-top: 0.375rem;
+  --pcs-row: 1.5rem;
+}
+
+/* Logo bar */
+/* Buttons sit 2px above the bottom edge. The extra height of the bar goes above them.
+   Proton's collapsed sidebar stacks logo, apps button and compose in a column, so it keeps its own layout. */
+html[data-pcs-sidebar-density="extra"] .sidebar:not(.sidebar--collapsed) .logo-container {
+  block-size: var(--pcs-logo-bar) !important;
+  align-items: flex-end !important;
+  padding-block-end: var(--pcs-logo-bottom) !important;
+}
+
+/* Scroll area */
+html[data-pcs-sidebar-density="extra"] .sidebar .overflow-overlay {
+  margin-block-start: 0.125rem !important;
+}
+html[data-pcs-sidebar-density="extra"] .sidebar .navigation > .navigation-list:last-child,
+html[data-pcs-sidebar-density="extra"] .sidebar .navigation > div > .navigation-list:last-child {
+  padding-block-end: 0.5rem !important;
+}
+
+/* Rows */
+html[data-pcs-sidebar-density="extra"] .sidebar li.navigation-item {
+  margin-block-end: 0 !important;
+  padding-inline: 0.5rem !important;
+}
+html[data-pcs-sidebar-density="extra"] .sidebar .navigation-link,
+html[data-pcs-sidebar-density="extra"] .sidebar .navigation-link-header-group,
+html[data-pcs-sidebar-density="extra"] .sidebar .navigation-link-header-group-link {
+  block-size: var(--pcs-row) !important;
+  font-size: 0.8125rem !important;
+}
+html[data-pcs-sidebar-density="extra"] .sidebar .navigation-link,
+html[data-pcs-sidebar-density="extra"] .sidebar .navigation-link-header-group-link {
+  padding-inline-start: 0.5rem !important;
+}
+html[data-pcs-sidebar-density="extra"] .sidebar .navigation-link.navigation-link-header-group--force-min-block-size,
+html[data-pcs-sidebar-density="extra"] .sidebar .navigation-link-header-group--force-min-block-size,
+html[data-pcs-sidebar-density="extra"] .sidebar .navigation-link-header-group-link[class*="navigation-link-header-group-link--"] {
+  block-size: auto !important;
+  min-block-size: var(--pcs-row) !important;
+}
+html[data-pcs-sidebar-density="extra"] .sidebar .navigation-link--collapsible {
+  padding-block: 0 !important;
+}
+
+/* Section headers (More, Views, Folders, Labels) */
+html[data-pcs-sidebar-density="extra"] .sidebar li.navigation-link-header-group.mt-4,
+html[data-pcs-sidebar-density="extra"] .sidebar .navigation-list:not(:first-child) > .navigation-link-header-group:first-child {
+  margin-block-start: 0.25rem !important;
+}
+html[data-pcs-sidebar-density="extra"] .sidebar .navigation-link-header-group-control {
+  padding: 0.125rem !important;
+}
+
+/* Storage meter and version footer */
+html[data-pcs-sidebar-density="extra"] .sidebar .app-infos {
+  margin-block-start: 0.25rem !important;
+}

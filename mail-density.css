@@ -1,0 +1,42 @@
+/*
+ * Message row compactness for the Proton Mail message list, in the Row and Column layouts.
+ * Compact gives Proton's own Compact padding under any Density, More compact and Extra compact shrink the rows
+ * further, by <html> data-pcs-mail-rows (Mail rows, or the Density select while Mail rows is Default).
+ * Globals: none. The attribute is set by content/page-flags.js from PCS.mailRowsLevel.
+ * Doc: docs/notes/mail-density.css.md
+ */
+
+/* Compact: Proton's .is-compact padding (6px rows, 8px columns), for Comfortable too */
+html[data-pcs-mail-rows="compact"] .is-row .item-container {
+  --item-container-padding-block: .375rem;
+}
+html[data-pcs-mail-rows="compact"] .is-column .item-container {
+  --item-container-padding-block: .5rem;
+}
+
+/* More compact. Row layout: one line per message */
+html:is([data-pcs-mail-rows="more"], [data-pcs-mail-rows="extra"]) .item-container--row {
+  padding-block: 0.25rem !important;
+  font-size: 0.8125rem !important;
+}
+html:is([data-pcs-mail-rows="more"], [data-pcs-mail-rows="extra"]) .item-container--row .item-icon-compact {
+  block-size: 1.25rem !important;
+}
+
+/* Column layout: sender line and subject line. Proton's Compact density pads these by 8px. */
+html:is([data-pcs-mail-rows="more"], [data-pcs-mail-rows="extra"]) .item-container--column {
+  padding-block: 0.25rem !important;
+  font-size: 0.8125rem !important;
+  line-height: 1.125rem !important;
+}
+
+/* Extra compact: 2px padding and 12px text. The 20px checkbox is the tallest part of a row line. */
+html[data-pcs-mail-rows="extra"] .item-container--row {
+  padding-block: 0.125rem !important;
+  font-size: 0.75rem !important;
+}
+html[data-pcs-mail-rows="extra"] .item-container--column {
+  padding-block: 0.125rem !important;
+  font-size: 0.75rem !important;
+  line-height: 1rem !important;
+}

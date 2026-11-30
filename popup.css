@@ -1,0 +1,494 @@
+/*
+ * Extension popup styles.
+ * Dark layout in the Proton Tweaks palette: header with the settings button, tab bar, cards, segmented control,
+ * switches, icon buttons, the section list, footer and dropdown. The Theme tab's own styles are in popup-theme.css.
+ * Globals: CSS custom properties --pcs-* on :root.
+ * Doc: docs/notes/popup.css.md
+ */
+
+/* Colors turn with Hue and Saturation through tone-functions.css (popup/theme-sliders.js sets the variables):
+   neutrals by --pcs-tone-back(), the accent by --pcs-tone(), as the content scripts do for Proton's colors. */
+:root {
+  --pcs-bg: --pcs-tone-back(#0f0e13);
+  --pcs-card: --pcs-tone-back(#16151b);
+  --pcs-row-hover: --pcs-tone-back(#1e1d24);
+  --pcs-text: --pcs-tone-back(#cfcdd6);
+  --pcs-text-weak: --pcs-tone-back(#8e8c97);
+  --pcs-text-hint: --pcs-tone-back(#64626c);
+  --pcs-accent: --pcs-tone(#6959a6);
+  --pcs-accent-hover: --pcs-tone(#7567ad);
+  /* Black or white, whichever reads on the accent */
+  --pcs-on-accent: oklch(from var(--pcs-accent) clamp(0.2, (0.74 - l) * 1000, 1) 0 0);
+  --pcs-control-off: --pcs-tone-back(#2c2a33);
+  --pcs-knob: #e6e4ec;
+  color-scheme: dark;
+}
+
+/* No scrollbars: the popup and its lists still scroll by wheel, touch and keyboard */
+* {
+  box-sizing: border-box;
+  scrollbar-width: none;
+}
+
+/* Rounded corners: the page has no background of its own, and a fixed layer behind the content paints the popup's
+   background with rounded corners over Chrome's popup frame. A light browser draws that frame white, so the corners
+   are rounded only in dark mode, where the frame is near black (#121212, Chromium 158). */
+body {
+  margin: 0;
+  inline-size: 320px;
+  color: var(--pcs-text);
+  font: 13px/1.4 InterVariable, Inter, system-ui, sans-serif;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--pcs-bg);
+}
+@media (prefers-color-scheme: dark) {
+  body::before {
+    border-radius: 10px;
+  }
+}
+
+/* Header: one band with the tab strip under it */
+.pcs-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 10px 10px 16px;
+  background: var(--pcs-card);
+}
+@media (prefers-color-scheme: dark) {
+  .pcs-header {
+    border-radius: 10px 10px 0 0;
+  }
+}
+.pcs-logo {
+  inline-size: 20px;
+  block-size: 20px;
+  border-radius: 5px;
+}
+.pcs-title {
+  flex: 1;
+  margin: 0;
+  color: var(--pcs-text);
+  font-size: 14px;
+  font-weight: 600;
+}
+/* Settings page button at the right end of the header */
+.pcs-gear {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: 26px;
+  block-size: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--pcs-text-weak);
+  cursor: pointer;
+}
+.pcs-gear:hover {
+  background: var(--pcs-row-hover);
+  color: var(--pcs-text);
+}
+.pcs-gear:focus-visible {
+  outline: 2px solid var(--pcs-knob);
+  outline-offset: 1px;
+}
+.pcs-gear svg {
+  inline-size: 14px;
+  block-size: 14px;
+}
+
+/* Tabs */
+/* Tabs: the chosen tab takes the panel's background, so it joins the panel below the strip. */
+.pcs-tabs {
+  display: flex;
+  gap: 2px;
+  padding: 0 8px;
+  background: var(--pcs-card);
+}
+.pcs-tabs [role="tab"] {
+  flex: 1 1 auto;
+  block-size: 34px;
+  padding: 0 6px;
+  white-space: nowrap;
+  border: 0;
+  border-radius: 8px 8px 0 0;
+  background: transparent;
+  color: var(--pcs-text-weak);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.pcs-tabs [role="tab"]:hover {
+  background: var(--pcs-row-hover);
+  color: var(--pcs-text);
+}
+.pcs-tabs [role="tab"][aria-selected="true"] {
+  background: var(--pcs-bg);
+  color: var(--pcs-text);
+}
+
+/* Panels and cards */
+.pcs-panels {
+  padding: 10px 10px 12px;
+}
+.pcs-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.pcs-panel[hidden] {
+  display: none;
+}
+.pcs-card {
+  padding: 4px;
+  border-radius: 10px;
+  background: var(--pcs-card);
+}
+.pcs-card-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+}
+.pcs-field-label,
+.pcs-heading {
+  margin: 0;
+  padding: 2px 4px;
+  color: var(--pcs-text-weak);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.pcs-heading {
+  padding: 6px 6px 2px;
+}
+.pcs-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Rows */
+.pcs-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-block-size: 30px;
+  padding: 0 6px;
+  border-radius: 7px;
+}
+label.pcs-row {
+  cursor: pointer;
+}
+.pcs-row:hover {
+  background: var(--pcs-row-hover);
+}
+.pcs-row-name {
+  flex: 1;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pcs-count {
+  color: var(--pcs-text-hint);
+  font-size: 11px;
+}
+
+/* Segmented control */
+.pcs-segmented {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 8px;
+  background: var(--pcs-bg);
+}
+.pcs-segmented [role="radio"] {
+  flex: 1 1 auto;
+  block-size: 26px;
+  padding: 0 4px;
+  white-space: nowrap;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--pcs-text-weak);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.pcs-segmented [role="radio"]:hover {
+  color: var(--pcs-text);
+}
+.pcs-segmented [role="radio"][aria-checked="true"] {
+  background: var(--pcs-accent);
+  color: var(--pcs-on-accent);
+  font-weight: 600;
+}
+
+/* A glyph in place of a segment's text (New message button Icon and Plus), the size of the text's capitals */
+.pcs-seg-glyph {
+  display: inline-flex;
+  vertical-align: middle;
+}
+.pcs-seg-glyph svg {
+  inline-size: 13px;
+  block-size: 13px;
+}
+
+/* Text field (New message button text) */
+.pcs-text-input {
+  inline-size: 100%;
+  block-size: 30px;
+  margin: 0;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--pcs-bg);
+  color: var(--pcs-text);
+  font: inherit;
+}
+.pcs-text-input::placeholder {
+  color: var(--pcs-text-hint);
+}
+.pcs-text-input:focus-visible {
+  outline: 2px solid var(--pcs-knob);
+  outline-offset: 1px;
+}
+
+/* Switches */
+.pcs-switch {
+  appearance: none;
+  position: relative;
+  flex: none;
+  inline-size: 30px;
+  block-size: 18px;
+  margin: 0;
+  border: 0;
+  border-radius: 9px;
+  background: var(--pcs-control-off);
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+.pcs-switch::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 3px;
+  inset-inline-start: 3px;
+  inline-size: 12px;
+  block-size: 12px;
+  border-radius: 50%;
+  background: var(--pcs-text-weak);
+  transition: transform 0.15s, background-color 0.15s;
+}
+.pcs-switch:checked {
+  background: var(--pcs-switch-on, var(--pcs-accent));
+}
+.pcs-switch:checked::before {
+  background: var(--pcs-switch-knob, var(--pcs-knob));
+  /* Monokai switches give the knob a darker edge (popup/monokai-controls.js); the shift keeps it centered. */
+  border: var(--pcs-switch-knob-border, 0);
+  margin-block-start: var(--pcs-switch-knob-shift, 0);
+  margin-inline-start: var(--pcs-switch-knob-shift, 0);
+  transform: translateX(12px);
+}
+
+/* Focus */
+.pcs-switch:focus-visible,
+.pcs-icon-btn:focus-visible,
+.pcs-tabs [role="tab"]:focus-visible,
+.pcs-segmented [role="radio"]:focus-visible,
+.pcs-theme-cards [role="radio"]:focus-visible,
+.pcs-range:focus-visible,
+.pcs-mini-btn:focus-visible {
+  outline: 2px solid var(--pcs-knob);
+  outline-offset: 2px;
+}
+
+/* Icon buttons */
+.pcs-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  inline-size: 20px;
+  block-size: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--pcs-text-weak);
+  cursor: pointer;
+}
+.pcs-icon-btn:hover {
+  color: var(--pcs-text);
+}
+.pcs-icon-btn svg {
+  inline-size: 11px;
+  block-size: 11px;
+}
+.pcs-handle {
+  cursor: grab;
+}
+
+/* Section list */
+.pcs-sections,
+.pcs-items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pcs-section-name {
+  font-weight: 600;
+}
+.pcs-section.pcs-dragging,
+.pcs-rail-item.pcs-dragging {
+  opacity: 0.4;
+}
+.pcs-rail-item .pcs-row-name {
+  cursor: pointer;
+}
+.pcs-items {
+  padding-inline-start: 46px;
+}
+.pcs-item {
+  min-block-size: 26px;
+}
+.pcs-empty {
+  padding: 2px 6px 4px;
+  color: var(--pcs-text-hint);
+}
+
+/* Footer: maker, donation link and version, under every tab */
+.pcs-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 16px 10px;
+  color: var(--pcs-text-hint);
+  font-size: 12px;
+}
+.pcs-footer-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--pcs-text-weak);
+  text-decoration: none;
+}
+.pcs-footer-link:hover,
+.pcs-footer-link:focus-visible {
+  color: var(--pcs-text);
+}
+.pcs-footer-link:focus-visible {
+  outline: 2px solid var(--pcs-accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.pcs-footer-icon svg {
+  display: block;
+  inline-size: 12px;
+  block-size: 12px;
+}
+
+/* Brightness dropdown (popup/popup-dropdown.js): value button on the right of its row, menu under it */
+.pcs-dd-row:hover {
+  background: transparent;
+}
+.pcs-dd {
+  position: relative;
+  flex: none;
+}
+.pcs-dd-trigger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-inline-size: 112px;
+  block-size: 28px;
+  padding: 0 8px 0 10px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--pcs-bg);
+  color: var(--pcs-text);
+  font: inherit;
+  cursor: pointer;
+}
+.pcs-dd-trigger:hover,
+.pcs-dd-trigger[aria-expanded="true"] {
+  background: var(--pcs-row-hover);
+}
+.pcs-dd-value {
+  flex: 1;
+  text-align: start;
+}
+.pcs-dd-caret {
+  display: flex;
+  color: var(--pcs-text-weak);
+}
+.pcs-dd-caret svg {
+  inline-size: 10px;
+  block-size: 10px;
+}
+.pcs-dd-trigger[aria-expanded="true"] .pcs-dd-caret svg {
+  transform: rotate(180deg);
+}
+.pcs-dd-menu {
+  position: absolute;
+  inset-block-start: calc(100% + 4px);
+  inset-inline-end: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-inline-size: 100%;
+  padding: 4px;
+  border-radius: 8px;
+  background: var(--pcs-row-hover);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+.pcs-dd-menu[hidden] {
+  display: none;
+}
+.pcs-dd-item {
+  block-size: 28px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--pcs-text);
+  font: inherit;
+  text-align: start;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.pcs-dd-item:hover,
+.pcs-dd-item:focus-visible {
+  background: var(--pcs-control-off);
+  outline: none;
+}
+.pcs-dd-item.pcs-dd-chosen {
+  background: var(--pcs-accent);
+  color: var(--pcs-on-accent);
+  font-weight: 600;
+}
+.pcs-dd-item.pcs-dd-chosen:hover,
+.pcs-dd-item.pcs-dd-chosen:focus-visible {
+  background: var(--pcs-accent-hover);
+}
+.pcs-dd-trigger:focus-visible {
+  outline: 2px solid var(--pcs-knob);
+  outline-offset: 1px;
+}
+
+/* Slider rows hidden while their switch is off (Unread mail rows) */
+.pcs-slider-row[hidden] {
+  display: none;
+}

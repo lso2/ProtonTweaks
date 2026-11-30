@@ -1,0 +1,15 @@
+/*
+ * Proton's logo with the Theme tab's color.
+ * Turns each color of the application logo in Proton's logo bar (gradient stops and plain fills) through
+ * --pcs-tone-icon() while <html> carries data-pcs-custom-color: the OKLab turn the accents and the rail icons take.
+ * The wordmark's product name is var(--primary), which content/theme-tone.js already turns.
+ * Globals: none. The attribute and the turn values are set by content/page-flags.js.
+ * Doc: docs/notes/logo-tone.css.md
+ */
+
+html[data-pcs-custom-color] .logo-container > a svg stop[stop-color^="#"] {
+  stop-color: --pcs-tone-icon(attr(stop-color type(<color>)));
+}
+html[data-pcs-custom-color] .logo-container > a svg [fill^="#"] {
+  fill: --pcs-tone-icon(attr(fill type(<color>)));
+}

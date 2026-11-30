@@ -1,0 +1,27 @@
+/*
+ * Category tabs in folder and label views: the filter.
+ * While <html> carries data-pcs-folder-category (the chosen tab's label id, from content/folder-categories.js), the
+ * conversations on the page from other categories are hidden. Each row's category is in data-pcs-category, from
+ * content/category-data.js. One rule per category, since CSS cannot compare two attribute values.
+ * Globals: none.
+ * Doc: docs/notes/folder-categories.css.md
+ */
+
+html[data-pcs-folder-category="24"] .item-container-wrapper:has(> .item-container:not([data-pcs-category="24"])) {
+  display: none !important;
+}
+html[data-pcs-folder-category="20"] .item-container-wrapper:has(> .item-container:not([data-pcs-category="20"])) {
+  display: none !important;
+}
+html[data-pcs-folder-category="21"] .item-container-wrapper:has(> .item-container:not([data-pcs-category="21"])) {
+  display: none !important;
+}
+html[data-pcs-folder-category="25"] .item-container-wrapper:has(> .item-container:not([data-pcs-category="25"])) {
+  display: none !important;
+}
+html[data-pcs-folder-category="26"] .item-container-wrapper:has(> .item-container:not([data-pcs-category="26"])) {
+  display: none !important;
+}
+html[data-pcs-folder-category="22"] .item-container-wrapper:has(> .item-container:not([data-pcs-category="22"])) {
+  display: none !important;
+}

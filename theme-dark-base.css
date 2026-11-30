@@ -1,0 +1,44 @@
+/*
+ * Shared dark set for Brightness Darker, Darkest and Black.
+ * Applies Carbon's text, field text, logo, promotion banner and shadow values over any Proton theme when <html>
+ * carries data-pcs-theme, so light themes turn dark too. theme-dark.css, theme-darker.css and theme-black.css add the
+ * backgrounds. Globals: none. The attribute is set by content/page-flags.js.
+ * Text goes through --pcs-tone-text() and the rest through --pcs-tone-back() (tone-functions.css).
+ * Doc: docs/notes/theme-dark-base.css.md
+ */
+
+/* Proton declares theme variables on :root, .ui-standard and .ui-prominent, so all three are overridden.
+   Values from Proton's Carbon theme (mail.proton.me 5.0.143.7). muted-text.css loads later and softens the text. */
+[data-pcs-theme],
+[data-pcs-theme] .ui-standard,
+[data-pcs-theme] .ui-prominent {
+  color-scheme: dark;
+  --background-invert: --pcs-tone-back(#ffffff) !important;
+  --interaction-weak-contrast: --pcs-tone-back(#ffffff) !important;
+  --text-norm: --pcs-tone-text(#ffffff) !important;
+  --text-weak: --pcs-tone-text(#a7a4b5) !important;
+  --text-hint: --pcs-tone-text(#6d697d) !important;
+  --text-disabled: --pcs-tone-text(#5b576b) !important;
+  --text-invert: --pcs-tone-back(#1c1b24) !important;
+  --field-text-color: --pcs-tone-text(#ffffff) !important;
+  --field-hover-text-color: --pcs-tone-text(#ffffff) !important;
+  --field-focus-text-color: --pcs-tone-text(#ffffff) !important;
+  --field-placeholder-color: --pcs-tone-text(#6d697d) !important;
+  --field-disabled-text-color: --pcs-tone-text(#5b576b) !important;
+  --toolbar-text-color: --pcs-tone-text(#ffffff) !important;
+  --modal-text-color: --pcs-tone-text(#ffffff) !important;
+  --file-preview-text-color: --pcs-tone-text(#ffffff) !important;
+  --shadow-norm-opacity: 0.5 !important;
+  --shadow-raised-opacity: 0.44 !important;
+  --shadow-lifted-opacity: 0.75 !important;
+  --mini-calendar-today-color: --pcs-tone-back(#ffffff) !important;
+  --logo-text-proton-color: --pcs-tone-back(#ffffff) !important;
+  --logo-text-product-color: --pcs-tone-back(#ffffff) !important;
+  --email-item-read-text-color: --pcs-tone-text(#a7a4b5) !important;
+  --email-item-unread-text-color: --pcs-tone-text(#ffffff) !important;
+  --promotion-text-color: --pcs-tone-back(#ffffff) !important;
+  --promotion-text-weak: --pcs-tone-back(#c1b2ff) !important;
+  --promotion-interaction-hover: --pcs-tone-back(rgba(138, 110, 255, 0.2)) !important;
+  --promotion-background-start: --pcs-tone-back(rgba(138, 110, 255, 0.3)) !important;
+  --promotion-background-end: --pcs-tone-back(rgba(99, 61, 255, 0.1)) !important;
+}

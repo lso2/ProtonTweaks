@@ -1,0 +1,82 @@
+/*
+ * Message row checkboxes for Proton Mail.
+ * Removes Proton's hover oval behind every row checkbox, colors checkboxes inside color-filled rows from the
+ * mrow, sel and msel tokens of the current Proton theme, gives plain rows a box tinted to look the same
+ * (plain, mplain tokens), removes checkbox borders when <html> carries data-pcs-borderless-checkboxes, and fills
+ * unchecked boxes black with data-pcs-black-checkboxes.
+ * Globals: none. Tokens are in palette-*.css, the attributes are set by content/page-flags.js.
+ * Doc: docs/notes/row-checkboxes.css.md
+ */
+
+/* Proton fills the checkbox container (label.item-icon-compact, 50% radius) with the row's icon color on hover. */
+.item-container .item-icon-compact:hover {
+  background-color: transparent !important;
+}
+
+/* Plain rows: a box tinted in the theme color, adjusted for the plain row's surround so it looks like the box
+   on a color-filled row. Lowest specificity here, so color-filled rows below keep their own boxes. With Color
+   unread rows on, the box matches the muted rows whether Muted color is on or off. */
+:where([data-pcs-borderless-checkboxes]) .item-container {
+  --field-background-color: var(--pcs-plain-box) !important;
+  --field-hover-background-color: var(--pcs-plain-box-hover) !important;
+  --field-focus-background-color: var(--pcs-plain-box-hover) !important;
+}
+:where([data-pcs-color-unread-rows], [data-pcs-borderless-checkboxes][data-pcs-muted-color]) .item-container {
+  --field-background-color: var(--pcs-mplain-box) !important;
+  --field-hover-background-color: var(--pcs-mplain-box-hover) !important;
+  --field-focus-background-color: var(--pcs-mplain-box-hover) !important;
+}
+
+/* Proton's checkbox reads these variables, so they are set on the row only. The rules below share one
+   specificity (switch conditions are inside :where), so a later rule wins: checked rows after unread rows.
+   Unread rows use the muted row colors whether Muted color is on or off. */
+/* The box is made from the row's own fill, so it keeps its contrast at every Unread mail rows Hue, Saturation and
+   Brightness. On a dark fill (OKLCH lightness under 0.7) it is 0.15 darker at 63% of the chroma (0.113 darker at 75%
+   on hover); on a light fill 0.093 lighter and grey (0.047 lighter at 53% on hover). At the default strength these
+   give the palette's own boxes (#2c2548 and #352d58 on Carbon, #ffffff and #f0eef6 on light themes). */
+:where([data-pcs-color-unread-rows]) .item-container.unread {
+  --field-background-color: oklch(from var(--email-item-unread-background-color)
+    clamp(0, l + clamp(-1, (l - 0.7) * 1000, 1) * 0.1215 - 0.0285, 1)
+    calc(c * (0.315 - clamp(-1, (l - 0.7) * 1000, 1) * 0.315)) h) !important;
+  --field-hover-background-color: oklch(from var(--email-item-unread-background-color)
+    clamp(0, l + clamp(-1, (l - 0.7) * 1000, 1) * 0.08 - 0.033, 1)
+    calc(c * (0.64 - clamp(-1, (l - 0.7) * 1000, 1) * 0.11)) h) !important;
+  --field-focus-background-color: oklch(from var(--email-item-unread-background-color)
+    clamp(0, l + clamp(-1, (l - 0.7) * 1000, 1) * 0.08 - 0.033, 1)
+    calc(c * (0.64 - clamp(-1, (l - 0.7) * 1000, 1) * 0.11)) h) !important;
+  --field-norm: var(--pcs-mrow-border) !important;
+  --interaction-norm: var(--pcs-mrow-check) !important;
+  --interaction-norm-hover: var(--pcs-mrow-check-hover) !important;
+  --interaction-norm-contrast: var(--pcs-mrow-mark) !important;
+}
+:where([data-pcs-color-unread-rows], [data-pcs-muted-color]) .item-container.item-is-selected {
+  --field-background-color: var(--pcs-sel-box) !important;
+  --field-hover-background-color: var(--pcs-sel-box-hover) !important;
+  --field-focus-background-color: var(--pcs-sel-box-hover) !important;
+  --field-norm: var(--pcs-sel-border) !important;
+  --interaction-norm: var(--pcs-sel-check) !important;
+  --interaction-norm-hover: var(--pcs-sel-check-hover) !important;
+  --interaction-norm-contrast: var(--pcs-sel-mark) !important;
+}
+:where([data-pcs-muted-color]) .item-container.item-is-selected {
+  --field-background-color: var(--pcs-msel-box) !important;
+  --field-hover-background-color: var(--pcs-msel-box-hover) !important;
+  --field-focus-background-color: var(--pcs-msel-box-hover) !important;
+  --field-norm: var(--pcs-msel-border) !important;
+  --interaction-norm: var(--pcs-msel-check) !important;
+  --interaction-norm-hover: var(--pcs-msel-check-hover) !important;
+  --interaction-norm-contrast: var(--pcs-msel-mark) !important;
+}
+
+[data-pcs-borderless-checkboxes] .item-container .checkbox-fakecheck {
+  border-color: transparent !important;
+}
+
+/* Black checkboxes: unchecked boxes on every row and the toolbar's select-all box are black, a shade lighter on hover.
+   Last in the file at the specificity of the row rules above, so it wins over them. Checked boxes keep their fill. */
+[data-pcs-black-checkboxes] .item-container,
+[data-pcs-black-checkboxes] .select-all-wrapper {
+  --field-background-color: #000000 !important;
+  --field-hover-background-color: #1a1a1a !important;
+  --field-focus-background-color: #1a1a1a !important;
+}

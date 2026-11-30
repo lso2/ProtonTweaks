@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<!--
+  Settings page for Proton Tweaks (options_ui in manifest.json, opened from the popup's gear button).
+  Markup for the side navigation, the Import/Export and About pages, and the footer.
+  Globals: none. Scripts load in the order listed at the end of the body.
+  Doc: docs/notes/settings.html.md
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Proton Tweaks Settings</title>
+  <link rel="icon" href="icons/icon-32.png">
+  <link rel="stylesheet" href="tone-functions.css">
+  <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+  <nav class="st-side" aria-label="Settings pages">
+    <div class="st-brand">
+      <img src="icons/icon-32.png" alt="" width="22" height="22">
+      <span>Proton Tweaks</span>
+    </div>
+    <button type="button" class="st-nav" data-page="transfer" aria-current="page"><span class="st-nav-icon" data-icon="transfer"></span>Import/Export</button>
+    <button type="button" class="st-nav" data-page="about"><span class="st-nav-icon" data-icon="about"></span>About</button>
+  </nav>
+
+  <main class="st-main">
+    <header class="st-head">
+      <h1 class="st-title">Proton Tweaks Settings</h1>
+      <p class="st-version" id="st-version"></p>
+    </header>
+
+    <section class="st-page" id="st-page-transfer" aria-label="Import/Export">
+      <div class="st-card">
+        <h2>Export settings</h2>
+        <p>Saves every Proton Tweaks setting, saved theme and saved color to a JSON file.</p>
+        <button type="button" class="st-btn" id="st-export"><span data-icon="export"></span>Export settings</button>
+      </div>
+      <div class="st-card">
+        <h2>Import settings</h2>
+        <p>Replaces the settings in use with the ones in an exported file.</p>
+        <button type="button" class="st-btn" id="st-import"><span data-icon="import"></span>Import settings</button>
+        <input type="file" id="st-import-file" accept=".json,application/json" hidden>
+        <p class="st-status" id="st-import-status" role="status"></p>
+      </div>
+      <div class="st-card">
+        <h2>Reset</h2>
+        <p>Returns every setting to its default and removes the saved themes and saved colors.</p>
+        <button type="button" class="st-btn" id="st-reset"><span data-icon="reset"></span>Reset all settings</button>
+        <p class="st-status" id="st-reset-status" role="status"></p>
+      </div>
+    </section>
+
+    <section class="st-page" id="st-page-about" aria-label="About" hidden>
+      <div class="st-card st-about">
+        <img class="st-about-icon" src="icons/icon-128.png" alt="" width="64" height="64">
+        <div>
+          <h2>Proton Tweaks</h2>
+          <p class="st-weak" id="st-about-version"></p>
+          <p>Customize Proton Mail's layout and colors: compact rows, a one-row header, your own themes and Proton's apps on the left.</p>
+        </div>
+      </div>
+      <div class="st-card">
+        <h2>Support Proton Tweaks</h2>
+        <p>Proton Tweaks is free. A coffee keeps the updates coming.</p>
+        <a class="st-btn" href="https://plexpixel.com/donate" target="_blank" rel="noopener"><span data-icon="coffee"></span>Buy me a coffee</a>
+      </div>
+      <div class="st-card">
+        <h2>Made by PlexPixel</h2>
+        <p><a class="st-link" href="https://plexpixel.com" target="_blank" rel="noopener">plexpixel.com</a></p>
+        <p class="st-weak">Proton Tweaks is an independent extension and is not affiliated with or endorsed by Proton AG. Proton, Proton Mail and the Proton app names are trademarks of Proton AG.</p>
+        <p class="st-weak">Copyright 2026 PlexPixel. All rights reserved. Icons: Font Awesome Free 7.3.1 (CC BY 4.0).</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="st-foot">
+    <span id="st-foot-version"></span>
+    <span aria-hidden="true">&bull;</span>
+    <a href="https://plexpixel.com/donate" target="_blank" rel="noopener"><span data-icon="coffee"></span>Buy me a coffee</a>
+  </footer>
+
+  <script src="shared/rail-catalog.js"></script>
+  <script src="shared/settings-store.js"></script>
+  <script src="shared/tone-math.js"></script>
+  <script src="settings/settings-icons.js"></script>
+  <script src="settings/page-tone.js"></script>
+  <script src="settings/settings-nav.js"></script>
+  <script src="settings/import-export.js"></script>
+</body>
+</html>

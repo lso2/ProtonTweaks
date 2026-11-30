@@ -1,0 +1,51 @@
+/*
+ * Compact header for Proton Mail.
+ * Folds Proton's toolbar row into the header row while <html> carries data-pcs-compact-header, at the positions
+ * content/header-compact.js measures into --pcs-hc-* on <html>.
+ * Globals: none. data-pcs-compact-header, data-pcs-hc and data-pcs-hc-search-icon are set by content/header-compact.js.
+ * Doc: docs/notes/header-compact.css.md
+ */
+
+html[data-pcs-compact-header] nav.mail-toolbar {
+  block-size: 0 !important;
+  min-block-size: 0 !important;
+  padding-block: 0 !important;
+  border: 0 !important;
+  overflow: visible !important;
+}
+
+/* Selection, folder title and menu: before the search box */
+html[data-pcs-compact-header] nav.mail-toolbar > .toolbar-inner:first-child {
+  position: fixed;
+  inset-block-start: var(--pcs-hc-left-y);
+  inset-inline-start: var(--pcs-hc-left-x);
+  z-index: 2;
+}
+
+/* Unread and Filter: before the search icon or Proton's header buttons. Shown in every desktop width. */
+html[data-pcs-compact-header] [data-pcs-hc="filters"] {
+  display: flex !important;
+  position: fixed;
+  inset-block-start: var(--pcs-hc-filters-y);
+  inset-inline-start: var(--pcs-hc-filters-x);
+  z-index: 2;
+}
+
+/* Page buttons: at the end of the category tabs, or before the filters without tabs */
+html[data-pcs-compact-header] [data-pcs-hc="pager"] {
+  display: flex !important;
+  position: fixed;
+  inset-block-start: var(--pcs-hc-pager-y);
+  inset-inline-start: var(--pcs-hc-pager-x);
+  z-index: 2;
+}
+
+/* Room for the placed groups */
+html[data-pcs-compact-header] header.header > .flex-1 {
+  padding-inline-start: var(--pcs-hc-pad-start) !important;
+  padding-inline-end: var(--pcs-hc-pad-end) !important;
+}
+/* Narrow windows: Proton's search icon at the end of the header, beside its buttons */
+html[data-pcs-compact-header] header.header > [data-pcs-hc-search-icon] {
+  justify-content: flex-end;
+}

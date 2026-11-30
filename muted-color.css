@@ -1,0 +1,63 @@
+/*
+ * Muted color for Proton Mail.
+ * Points Proton's accent variables (buttons, counters, checkmarks, links, focus rings, checked rows, the Primary
+ * category tab) at the muted --pcs-mc-* tokens of the current Proton theme when <html> carries data-pcs-muted-color.
+ * Globals: none. Tokens are in palette-light.css and palette-dark.css, the attribute is set by content/page-flags.js.
+ * Doc: docs/notes/muted-color.css.md
+ */
+
+/* Proton declares theme variables on :root, .ui-standard and .ui-prominent, so all three are overridden.
+   Each element resolves the tokens it inherits, so a dark .ui-prominent sidebar gets its own dark tokens. */
+[data-pcs-muted-color],
+[data-pcs-muted-color] .ui-standard,
+[data-pcs-muted-color] .ui-prominent {
+  /* Buttons, checked checkboxes, toggles */
+  --interaction-norm: var(--pcs-mc-norm) !important;
+  --interaction-norm-hover: var(--pcs-mc-norm-1) !important;
+  --interaction-norm-active: var(--pcs-mc-norm-2) !important;
+  --interaction-norm-major-1: var(--pcs-mc-norm-1) !important;
+  --interaction-norm-major-2: var(--pcs-mc-norm-2) !important;
+  --interaction-norm-major-3: var(--pcs-mc-norm-3) !important;
+  --interaction-norm-minor-1: var(--pcs-mc-norm-minor-1) !important;
+  --interaction-norm-minor-2: var(--pcs-mc-norm-minor-2) !important;
+  /* Accents */
+  --primary: var(--pcs-mc-primary) !important;
+  --primary-major-1: var(--pcs-mc-primary-1) !important;
+  --primary-major-2: var(--pcs-mc-primary-2) !important;
+  --primary-major-3: var(--pcs-mc-primary-3) !important;
+  --primary-minor-1: var(--pcs-mc-primary-minor-1) !important;
+  --primary-minor-2: var(--pcs-mc-primary-minor-2) !important;
+  /* Links */
+  --link-norm: var(--pcs-mc-link) !important;
+  --link-hover: var(--pcs-mc-link-hover) !important;
+  --link-active: var(--pcs-mc-link-active) !important;
+  /* Focus and selection */
+  --focus-outline: var(--pcs-mc-norm) !important;
+  --focus-ring: var(--pcs-mc-ring) !important;
+  --selection-background-color: var(--pcs-mc-primary) !important;
+  /* Sidebar counters and current item marker */
+  --navigation-current-item-marker-color: var(--pcs-mc-norm) !important;
+  --navigation-item-count-background-color: var(--pcs-mc-norm) !important;
+  /* Checked message rows */
+  --email-item-selected-background-color: var(--pcs-mc-selected) !important;
+  --email-item-selected-icon-background-color: var(--pcs-mc-selected-icon) !important;
+  /* Text on accent fills: white, or near black once the accent is light (Brightness, yellow hues). */
+  --interaction-norm-contrast: oklch(from var(--pcs-mc-norm) clamp(0.2, (0.74 - l) * 1000, 1) 0 0) !important;
+  --primary-contrast: oklch(from var(--pcs-mc-primary) clamp(0.2, (0.74 - l) * 1000, 1) 0 0) !important;
+  --navigation-item-count-text-color: oklch(from var(--pcs-mc-norm) clamp(0.2, (0.74 - l) * 1000, 1) 0 0) !important;
+}
+
+/* The Primary category tab takes its count chip, icon and underline colors from Proton's iris palette. */
+[data-pcs-muted-color] [data-color="iris"] {
+  --cat-foreground: var(--pcs-mc-cat-fg) !important;
+  --cat-foreground-dark: var(--pcs-mc-cat-fg) !important;
+  --cat-border: var(--pcs-mc-cat-fg) !important;
+  --cat-border-dark: var(--pcs-mc-cat-fg) !important;
+  --cat-background: var(--pcs-mc-cat-bg) !important;
+  --cat-background-dark: var(--pcs-mc-cat-bg) !important;
+}
+
+/* On dark backgrounds the category tab counts are white on their tinted chip. muted-text.css softens this. */
+[data-pcs-muted-color]:where([data-theme-mode="dark"], [data-pcs-theme]) a.tab-container[role="tab"] .tab-badge {
+  color: #ffffff !important;
+}

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<!--
+  Extension popup for Proton Tweaks.
+  Markup for the header with its settings button, the five tabs, their panels and the footer. Controls are filled in by the popup scripts.
+  Globals: none. Scripts load in the order listed at the end of the body.
+  Doc: docs/notes/popup.html.md
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Proton Tweaks</title>
+  <link rel="stylesheet" href="tone-functions.css">
+  <link rel="stylesheet" href="palette-light.css">
+  <link rel="stylesheet" href="palette-dark.css">
+  <link rel="stylesheet" href="popup.css">
+  <link rel="stylesheet" href="popup-theme.css">
+</head>
+<body>
+  <header class="pcs-header">
+    <img class="pcs-logo" src="icons/icon-32.png" alt="">
+    <h1 class="pcs-title">Proton Tweaks</h1>
+    <button type="button" class="pcs-gear" id="pcs-open-settings" aria-label="Settings" title="Settings"></button>
+  </header>
+
+  <div class="pcs-tabs" role="tablist" aria-label="Settings groups" id="pcs-tabs">
+    <button type="button" role="tab" id="pcs-tab-theme" aria-controls="pcs-panel-theme" aria-selected="true">Theme</button>
+    <button type="button" role="tab" id="pcs-tab-layout" aria-controls="pcs-panel-layout" aria-selected="false" tabindex="-1">Layout</button>
+    <button type="button" role="tab" id="pcs-tab-sidebar" aria-controls="pcs-panel-sidebar" aria-selected="false" tabindex="-1">Sidebar</button>
+    <button type="button" role="tab" id="pcs-tab-rail" aria-controls="pcs-panel-rail" aria-selected="false" tabindex="-1">Side Rail</button>
+    <button type="button" role="tab" id="pcs-tab-apps" aria-controls="pcs-panel-apps" aria-selected="false" tabindex="-1">Apps</button>
+  </div>
+
+  <main class="pcs-panels">
+    <section class="pcs-panel" id="pcs-panel-theme" role="tabpanel" aria-labelledby="pcs-tab-theme">
+      <div class="pcs-card pcs-card-field">
+        <span class="pcs-field-label" id="pcs-themes-label">Themes</span>
+        <div class="pcs-theme-cards" id="pcs-theme-cards" role="radiogroup" aria-labelledby="pcs-themes-label"></div>
+        <div class="pcs-row pcs-dd-row">
+          <span class="pcs-row-name" id="pcs-brightness-label">Brightness</span>
+          <div id="pcs-brightness-slot"></div>
+        </div>
+        <div id="pcs-theme-save"></div>
+      </div>
+      <div class="pcs-card" id="pcs-switches-twotone"></div>
+      <div class="pcs-card pcs-card-field">
+        <span class="pcs-field-label">Color</span>
+        <div id="pcs-color-sliders"></div>
+        <div id="pcs-switches-color"></div>
+        <div id="pcs-theme-presets"></div>
+      </div>
+      <div class="pcs-card pcs-card-field">
+        <span class="pcs-field-label">Unread mail rows</span>
+        <div id="pcs-switches-unread"></div>
+        <div id="pcs-row-sliders"></div>
+        <div id="pcs-switches-rows"></div>
+      </div>
+      <div class="pcs-card pcs-card-field">
+        <span class="pcs-field-label">Background</span>
+        <div id="pcs-background-sliders"></div>
+      </div>
+      <div class="pcs-card pcs-card-field">
+        <span class="pcs-field-label">Text</span>
+        <div id="pcs-text-sliders"></div>
+        <div id="pcs-switches-text"></div>
+      </div>
+    </section>
+
+    <section class="pcs-panel" id="pcs-panel-layout" role="tabpanel" aria-labelledby="pcs-tab-layout" hidden>
+      <div class="pcs-card pcs-card-field">
+        <span class="pcs-field-label" id="pcs-density-preset-label">Density</span>
+        <div class="pcs-segmented" id="pcs-density-preset" role="radiogroup" aria-labelledby="pcs-density-preset-label"></div>
+      </div>
+      <div class="pcs-card pcs-card-field">
+        <span class="pcs-field-label">Header</span>
+        <div id="pcs-switches-header"></div>
+      </div>
+      <div class="pcs-card pcs-card-field">
+        <span class="pcs-field-label" id="pcs-density-label">Sidebar density</span>
+        <div class="pcs-segmented" id="pcs-density" role="radiogroup" aria-labelledby="pcs-density-label"></div>
+      </div>
+      <div class="pcs-card" id="pcs-switches-layout"></div>
+    </section>
+
+    <section class="pcs-panel" id="pcs-panel-sidebar" role="tabpanel" aria-labelledby="pcs-tab-sidebar" hidden>
+      <div class="pcs-card pcs-card-field">
+        <span class="pcs-field-label" id="pcs-compose-label">New message button</span>
+        <div class="pcs-segmented" id="pcs-compose" role="radiogroup" aria-labelledby="pcs-compose-label"></div>
+        <input class="pcs-text-input" id="pcs-compose-text" type="text" maxlength="24" placeholder="Button text" aria-label="New message button text" hidden>
+      </div>
+      <div class="pcs-card">
+        <h2 class="pcs-heading">Sections</h2>
+        <ol class="pcs-sections" id="pcs-sections"></ol>
+      </div>
+    </section>
+
+    <section class="pcs-panel" id="pcs-panel-rail" role="tabpanel" aria-labelledby="pcs-tab-rail" hidden>
+      <div class="pcs-card pcs-card-field">
+        <span class="pcs-field-label" id="pcs-rail-icon-colors-label">Icon colors</span>
+        <div class="pcs-segmented" id="pcs-rail-icon-colors" role="radiogroup" aria-labelledby="pcs-rail-icon-colors-label"></div>
+        <div id="pcs-rail-sliders"></div>
+        <div id="pcs-switches-railicons"></div>
+      </div>
+      <div class="pcs-card" id="pcs-switches-rail"></div>
+      <div class="pcs-card">
+        <h2 class="pcs-heading">Applications</h2>
+        <ul class="pcs-list" id="pcs-rail-apps"></ul>
+      </div>
+      <div class="pcs-card">
+        <h2 class="pcs-heading">Side panels</h2>
+        <ul class="pcs-list" id="pcs-rail-panels"></ul>
+      </div>
+    </section>
+
+    <section class="pcs-panel" id="pcs-panel-apps" role="tabpanel" aria-labelledby="pcs-tab-apps" hidden>
+      <div class="pcs-card">
+        <h2 class="pcs-heading">Show the app rail on</h2>
+        <ul class="pcs-list" id="pcs-rail-pages"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pcs-footer">
+    <span>PlexPixel</span>
+    <span class="pcs-footer-dot" aria-hidden="true">&bull;</span>
+    <a class="pcs-footer-link" href="https://plexpixel.com/donate" target="_blank" rel="noopener"><span class="pcs-footer-icon" id="pcs-coffee-icon"></span>Buy me a coffee</a>
+    <span class="pcs-footer-dot" aria-hidden="true">&bull;</span>
+    <span id="pcs-version"></span>
+  </footer>
+
+  <script src="shared/rail-catalog.js"></script>
+  <script src="shared/settings-store.js"></script>
+  <script src="shared/setting-controls.js"></script>
+  <script src="shared/tone-math.js"></script>
+  <script src="shared/theme-schemes.js"></script>
+  <script src="popup/popup-icons.js"></script>
+  <script src="popup/tabs.js"></script>
+  <script src="popup/choice-group.js"></script>
+  <script src="popup/popup-dropdown.js"></script>
+  <script src="popup/brightness-select.js"></script>
+  <script src="popup/theme-cards.js"></script>
+  <script src="popup/slider-row.js"></script>
+  <script src="popup/theme-sliders.js"></script>
+  <script src="popup/unread-strength.js"></script>
+  <script src="popup/theme-presets.js"></script>
+  <script src="popup/theme-save.js"></script>
+  <script src="popup/switch-list.js"></script>
+  <script src="popup/section-list.js"></script>
+  <script src="popup/drag-reorder.js"></script>
+  <script src="popup/rail-list.js"></script>
+  <script src="popup/rail-apps-list.js"></script>
+  <script src="popup/popup-footer.js"></script>
+  <script src="popup/header-gear.js"></script>
+  <script src="popup/monokai-controls.js"></script>
+  <script src="popup/popup-boot.js"></script>
+</body>
+</html>
