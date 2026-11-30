@@ -393,13 +393,11 @@ Permission requests: [GitHub](https://github.com/lso2/protontweaks/issues)
 
 ---
 
-**⭐ If Proton Tweaks made Proton Mail look the way you want, please star the repository!**
-
 ## Support This Project
 
 If Proton Tweaks has improved your Proton Mail, consider supporting its development!
 
-**[☕ Buy me a coffee](https://plexpixel.com/donate)**
+☕ **[Buy me a coffee](https://plexpixel.com/donate)**
 
 **Donations are used for:**
 - Continued development
@@ -409,4 +407,4 @@ If Proton Tweaks has improved your Proton Mail, consider supporting its developm
 
 ---
 
-*Made with ❤️ for the Proton Mail community*
+**⭐ If you liked Proton Tweaks, please star the repository!**
