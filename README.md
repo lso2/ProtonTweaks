@@ -14,7 +14,7 @@ See [CHANGELOG.md](CHANGELOG.md) for release notes.
 
 Install the [Extension](https://chromewebstore.google.com/detail/proton-tweaks/dpfgmnjpghkacpfconkkpapnmolmlpfn) from the Chrome Web Store.
 
-[![Chrome Web Store](https://img.shields.io/badge/Install_on_Chrome_Web_Store-2b79d9?style=for-the-badge&logo=chromewebstore&logoColor=white)](https://chromewebstore.google.com/detail/proton-tweaks/dpfgmnjpghkacpfconkkpapnmolmlpfn)
+[![Chrome Web Store](https://img.shields.io/badge/Chrome_Web_Store-2b79d9?style=for-the-badge&logo=chromewebstore&logoColor=white)](https://chromewebstore.google.com/detail/proton-tweaks/dpfgmnjpghkacpfconkkpapnmolmlpfn)
 
 ![Proton Tweaks Banner](screens/banner.png)
 
@@ -106,25 +106,11 @@ View the walkthrough video on YouTube:
 
 ## Installation
 
-With the extension installed from the [Chrome Web Store](https://chromewebstore.google.com/detail/proton-tweaks/dpfgmnjpghkacpfconkkpapnmolmlpfn), start at Step 3.
-
 ### Step 1: Download Extension
 
-```bash
-git clone https://github.com/lso2/protontweaks.git
-```
+[Chrome Web Store](https://chromewebstore.google.com/detail/proton-tweaks/dpfgmnjpghkacpfconkkpapnmolmlpfn)
 
-Or download and extract the ZIP file.
-
-### Step 2: Load in Chrome
-
-1. Open Chrome and navigate to `chrome://extensions/`
-2. Enable **Developer mode** (toggle in top-right corner)
-3. Click **Load unpacked**
-4. Select the cloned or extracted folder, the one with `manifest.json`
-5. The extension icon (droplet) appears in your toolbar. Until the icon is pinned, it is in the puzzle piece menu
-
-### Step 3: Open the Popup
+### Step 2: Open the Popup
 
 1. Open Proton Mail at [mail.proton.me](https://mail.proton.me), and reload any Proton tab that was open before the install
 2. Click the droplet icon to open the popup
