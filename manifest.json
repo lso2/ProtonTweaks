@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Proton Tweaks",
-  "version": "2.12.1",
-  "description": "Customize Proton Mail: themes, your own colors, compact rows, category tabs in folders and Proton's apps in a rail on the left.",
+  "version": "2.12.2",
+  "description": "Customize Proton Mail with themes, custom colors, compact rows, category tabs in folders and app icons on the left of the sidebar.",
   "permissions": [
     "storage"
   ],
@@ -30,13 +30,13 @@
         "https://mail.proton.me/*"
       ],
       "css": [
-        "tone-functions.css",
         "more-compact-sidebar.css",
         "extra-compact-sidebar.css",
         "header-rows.css",
         "storage-meter.css",
         "compose-button.css",
         "palette-light.css",
+        "palette-prominent.css",
         "palette-dark.css",
         "theme-dark-base.css",
         "theme-dark.css",
@@ -65,6 +65,7 @@
         "shared/setting-controls.js",
         "shared/tone-math.js",
         "shared/theme-schemes.js",
+        "shared/markup.js",
         "content/section-tagger.js",
         "content/layout-style.js",
         "content/page-flags.js",
@@ -122,8 +123,8 @@
         "https://account.proton.me/*"
       ],
       "css": [
-        "tone-functions.css",
         "palette-light.css",
+        "palette-prominent.css",
         "palette-dark.css",
         "storage-meter.css",
         "logo-tone.css",
@@ -135,6 +136,7 @@
         "shared/settings-store.js",
         "shared/setting-controls.js",
         "shared/tone-math.js",
+        "shared/markup.js",
         "content/page-flags.js",
         "content/theme-tone.js",
         "content/app-flags-boot.js",
@@ -159,8 +161,8 @@
       ],
       "all_frames": true,
       "css": [
-        "tone-functions.css",
         "palette-light.css",
+        "palette-prominent.css",
         "palette-dark.css",
         "theme-dark-base.css",
         "theme-dark.css",
@@ -182,5 +184,16 @@
       ],
       "run_at": "document_start"
     }
-  ]
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "proton-tweaks@plexpixel.com",
+      "strict_min_version": "142.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  }
 }

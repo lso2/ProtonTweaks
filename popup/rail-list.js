@@ -23,7 +23,7 @@ PCS.renderRailList = function (appsList, panelsList, settings, onToggle) {
     const handle = document.createElement('button');
     handle.type = 'button';
     handle.className = 'pcs-icon-btn pcs-handle';
-    handle.innerHTML = PCS.ICONS.grip;
+    PCS.setMarkup(handle, PCS.ICONS.grip);
     handle.setAttribute('aria-label', 'Move ' + item.name);
     handle.title = 'Reorder';
     const label = document.createElement('label');

@@ -3,7 +3,7 @@
  * Replaces the backgrounds, borders, fields and neutral hovers with darker neutrals when <html> carries
  * data-pcs-theme="darker". Loads after theme-dark.css, which supplies the text and the rest of the dark set.
  * Globals: none. The attribute is set by content/page-flags.js.
- * Colors go through --pcs-tone-back() (tone-functions.css) for Hue and Saturation.
+ * Colors go through the --pcs-tone-back formula (tools/tone-formulas.js) for Hue and Saturation.
  * Doc: docs/notes/theme-darker.css.md
  */
 
@@ -12,62 +12,62 @@
 [data-pcs-theme="darker"] .ui-standard,
 [data-pcs-theme="darker"] .ui-prominent {
   /* Backgrounds */
-  --background-lowered: --pcs-tone-back(#0a0a0d) !important;
-  --background-norm: --pcs-tone-back(#0f0e13) !important;
-  --background-elevated: --pcs-tone-back(#16151b) !important;
-  --background-weak: --pcs-tone-back(#1e1d24) !important;
-  --background-strong: --pcs-tone-back(#2c2a33) !important;
-  --optional-background-lowered: --pcs-tone-back(#0a0a0d) !important;
-  --optional-background-elevated: --pcs-tone-back(#16151b) !important;
-  --backdrop-norm: --pcs-tone-back(rgba(8, 8, 11, 0.6)) !important;
+  --background-lowered: oklab(from #0a0a0d clamp(0,l + var(--pcs-bl,0),1) calc(a*var(--pcs-bc,1) - b*var(--pcs-bs,0)) calc(a*var(--pcs-bs,0) + b*var(--pcs-bc,1))) !important;
+  --background-norm: oklab(from #0f0e13 clamp(0,l + var(--pcs-bl,0),1) calc(a*var(--pcs-bc,1) - b*var(--pcs-bs,0)) calc(a*var(--pcs-bs,0) + b*var(--pcs-bc,1))) !important;
+  --background-elevated: oklab(from #16151b clamp(0,l + var(--pcs-bl,0),1) calc(a*var(--pcs-bc,1) - b*var(--pcs-bs,0)) calc(a*var(--pcs-bs,0) + b*var(--pcs-bc,1))) !important;
+  --background-weak: oklab(from #1e1d24 clamp(0,l + var(--pcs-bl,0),1) calc(a*var(--pcs-bc,1) - b*var(--pcs-bs,0)) calc(a*var(--pcs-bs,0) + b*var(--pcs-bc,1))) !important;
+  --background-strong: oklab(from #2c2a33 clamp(0,l + var(--pcs-bl,0),1) calc(a*var(--pcs-bc,1) - b*var(--pcs-bs,0)) calc(a*var(--pcs-bs,0) + b*var(--pcs-bc,1))) !important;
+  --optional-background-lowered: oklab(from #0a0a0d clamp(0,l + var(--pcs-bl,0),1) calc(a*var(--pcs-bc,1) - b*var(--pcs-bs,0)) calc(a*var(--pcs-bs,0) + b*var(--pcs-bc,1))) !important;
+  --optional-background-elevated: oklab(from #16151b clamp(0,l + var(--pcs-bl,0),1) calc(a*var(--pcs-bc,1) - b*var(--pcs-bs,0)) calc(a*var(--pcs-bs,0) + b*var(--pcs-bc,1))) !important;
+  --backdrop-norm: oklab(from rgba(8, 8, 11, 0.6) clamp(0,l + var(--pcs-bl,0),1) calc(a*var(--pcs-bc,1) - b*var(--pcs-bs,0)) calc(a*var(--pcs-bs,0) + b*var(--pcs-bc,1))) !important;
 
   /* Borders */
-  --border-weak: --pcs-tone-back(#24222b) !important;
-  --border-norm: --pcs-tone-back(#34323c) !important;
+  --border-weak: oklab(from #24222b clamp(0,l + var(--pcs-bl,0),1) calc(a*var(--pcs-bc,1) - b*var(--pcs-bs,0)) calc(a*var(--pcs-bs,0) + b*var(--pcs-bc,1))) !important;
+  --border-norm: oklab(from #34323c clamp(0,l + var(--pcs-bl,0),1) calc(a*var(--pcs-bc,1) - b*var(--pcs-bs,0)) calc(a*var(--pcs-bs,0) + b*var(--pcs-bc,1))) !important;
 
   /* Neutral interaction */
   --interaction-default: transparent !important;
-  --interaction-default-hover: --pcs-tone-back(rgba(82, 80, 92, 0.22)) !important;
-  --interaction-default-active: --pcs-tone-back(rgba(82, 80, 92, 0.38)) !important;
-  --interaction-weak: --pcs-tone-back(#34323c) !important;
-  --interaction-weak-hover: --pcs-tone-back(#403e48) !important;
-  --interaction-weak-active: --pcs-tone-back(#4d4b55) !important;
-  --interaction-weak-major-1: --pcs-tone-back(#403e48) !important;
-  --interaction-weak-major-2: --pcs-tone-back(#4d4b55) !important;
-  --interaction-weak-major-3: --pcs-tone-back(#5b5963) !important;
-  --interaction-weak-minor-1: --pcs-tone-back(#1a191f) !important;
-  --interaction-weak-minor-2: --pcs-tone-back(#111014) !important;
+  --interaction-default-hover: oklab(from rgba(82, 80, 92, 0.22) clamp(0,l + var(--pcs-bl,0),1) calc(a*var(--pcs-bc,1) - b*var(--pcs-bs,0)) calc(a*var(--pcs-bs,0) + b*var(--pcs-bc,1))) !important;
+  --interaction-default-active: oklab(from rgba(82, 80, 92, 0.38) clamp(0,l + var(--pcs-bl,0),1) calc(a*var(--pcs-bc,1) - b*var(--pcs-bs,0)) calc(a*var(--pcs-bs,0) + b*var(--pcs-bc,1))) !important;
+  --interaction-weak: oklab(from #34323c clamp(0,l + var(--pcs-bl,0),1) calc(a*var(--pcs-bc,1) - b*var(--pcs-bs,0)) calc(a*var(--pcs-bs,0) + b*var(--pcs-bc,1))) !important;
+  --interaction-weak-hover: oklab(from #403e48 clamp(0,l + var(--pcs-bl,0),1) calc(a*var(--pcs-bc,1) - b*var(--pcs-bs,0)) calc(a*var(--pcs-bs,0) + b*var(--pcs-bc,1))) !important;
+  --interaction-weak-active: oklab(from #4d4b55 clamp(0,l + var(--pcs-bl,0),1) calc(a*var(--pcs-bc,1) - b*var(--pcs-bs,0)) calc(a*var(--pcs-bs,0) + b*var(--pcs-bc,1))) !important;
+  --interaction-weak-major-1: oklab(from #403e48 clamp(0,l + var(--pcs-bl,0),1) calc(a*var(--pcs-bc,1) - b*var(--pcs-bs,0)) calc(a*var(--pcs-bs,0) + b*var(--pcs-bc,1))) !important;
+  --interaction-weak-major-2: oklab(from #4d4b55 clamp(0,l + var(--pcs-bl,0),1) calc(a*var(--pcs-bc,1) - b*var(--pcs-bs,0)) calc(a*var(--pcs-bs,0) + b*var(--pcs-bc,1))) !important;
+  --interaction-weak-major-3: oklab(from #5b5963 clamp(0,l + var(--pcs-bl,0),1) calc(a*var(--pcs-bc,1) - b*var(--pcs-bs,0)) calc(a*var(--pcs-bs,0) + b*var(--pcs-bc,1))) !important;
+  --interaction-weak-minor-1: oklab(from #1a191f clamp(0,l + var(--pcs-bl,0),1) calc(a*var(--pcs-bc,1) - b*var(--pcs-bs,0)) calc(a*var(--pcs-bs,0) + b*var(--pcs-bc,1))) !important;
+  --interaction-weak-minor-2: oklab(from #111014 clamp(0,l + var(--pcs-bl,0),1) calc(a*var(--pcs-bc,1) - b*var(--pcs-bs,0)) calc(a*var(--pcs-bs,0) + b*var(--pcs-bc,1))) !important;
 
   /* Fields */
-  --field-norm: --pcs-tone-back(#3e3c46) !important;
-  --field-hover: --pcs-tone-back(#4d4b55) !important;
-  --field-disabled: --pcs-tone-back(#2c2a33) !important;
-  --field-background-color: --pcs-tone-back(#0f0e13) !important;
-  --field-hover-background-color: --pcs-tone-back(#0f0e13) !important;
-  --field-focus-background-color: --pcs-tone-back(#0f0e13) !important;
-  --field-disabled-background-color: --pcs-tone-back(#0f0e13) !important;
+  --field-norm: oklab(from #3e3c46 clamp(0,l + var(--pcs-bl,0),1) calc(a*var(--pcs-bc,1) - b*var(--pcs-bs,0)) calc(a*var(--pcs-bs,0) + b*var(--pcs-bc,1))) !important;
+  --field-hover: oklab(from #4d4b55 clamp(0,l + var(--pcs-bl,0),1) calc(a*var(--pcs-bc,1) - b*var(--pcs-bs,0)) calc(a*var(--pcs-bs,0) + b*var(--pcs-bc,1))) !important;
+  --field-disabled: oklab(from #2c2a33 clamp(0,l + var(--pcs-bl,0),1) calc(a*var(--pcs-bc,1) - b*var(--pcs-bs,0)) calc(a*var(--pcs-bs,0) + b*var(--pcs-bc,1))) !important;
+  --field-background-color: oklab(from #0f0e13 clamp(0,l + var(--pcs-bl,0),1) calc(a*var(--pcs-bc,1) - b*var(--pcs-bs,0)) calc(a*var(--pcs-bs,0) + b*var(--pcs-bc,1))) !important;
+  --field-hover-background-color: oklab(from #0f0e13 clamp(0,l + var(--pcs-bl,0),1) calc(a*var(--pcs-bc,1) - b*var(--pcs-bs,0)) calc(a*var(--pcs-bs,0) + b*var(--pcs-bc,1))) !important;
+  --field-focus-background-color: oklab(from #0f0e13 clamp(0,l + var(--pcs-bl,0),1) calc(a*var(--pcs-bc,1) - b*var(--pcs-bs,0)) calc(a*var(--pcs-bs,0) + b*var(--pcs-bc,1))) !important;
+  --field-disabled-background-color: oklab(from #0f0e13 clamp(0,l + var(--pcs-bl,0),1) calc(a*var(--pcs-bc,1) - b*var(--pcs-bs,0)) calc(a*var(--pcs-bs,0) + b*var(--pcs-bc,1))) !important;
 
   /* App areas */
-  --header-background-color: --pcs-tone-back(#0f0e13) !important;
-  --sidebar-background-color: --pcs-tone-back(#0f0e13) !important;
-  --toolbar-background-color: --pcs-tone-back(#0f0e13) !important;
-  --toolbar-border-bottom-color: --pcs-tone-back(#24222b) !important;
-  --toolbar-separator-color: --pcs-tone-back(#34323c) !important;
-  --modal-background-color: --pcs-tone-back(#0f0e13) !important;
-  --select-background-color: --pcs-tone-back(#0f0e13) !important;
-  --file-preview-background-color: --pcs-tone-back(#0f0e13) !important;
-  --email-message-view-background-color: --pcs-tone-back(#0f0e13) !important;
-  --email-message-view-comfort-background-color: --pcs-tone-back(#0f0e13) !important;
-  --scrollbar-thumb-color: --pcs-tone-back(#34323c) !important;
-  --optional-scrollbar-thumb-color: --pcs-tone-back(#34323c) !important;
+  --header-background-color: oklab(from #0f0e13 clamp(0,l + var(--pcs-bl,0),1) calc(a*var(--pcs-bc,1) - b*var(--pcs-bs,0)) calc(a*var(--pcs-bs,0) + b*var(--pcs-bc,1))) !important;
+  --sidebar-background-color: oklab(from #0f0e13 clamp(0,l + var(--pcs-bl,0),1) calc(a*var(--pcs-bc,1) - b*var(--pcs-bs,0)) calc(a*var(--pcs-bs,0) + b*var(--pcs-bc,1))) !important;
+  --toolbar-background-color: oklab(from #0f0e13 clamp(0,l + var(--pcs-bl,0),1) calc(a*var(--pcs-bc,1) - b*var(--pcs-bs,0)) calc(a*var(--pcs-bs,0) + b*var(--pcs-bc,1))) !important;
+  --toolbar-border-bottom-color: oklab(from #24222b clamp(0,l + var(--pcs-bl,0),1) calc(a*var(--pcs-bc,1) - b*var(--pcs-bs,0)) calc(a*var(--pcs-bs,0) + b*var(--pcs-bc,1))) !important;
+  --toolbar-separator-color: oklab(from #34323c clamp(0,l + var(--pcs-bl,0),1) calc(a*var(--pcs-bc,1) - b*var(--pcs-bs,0)) calc(a*var(--pcs-bs,0) + b*var(--pcs-bc,1))) !important;
+  --modal-background-color: oklab(from #0f0e13 clamp(0,l + var(--pcs-bl,0),1) calc(a*var(--pcs-bc,1) - b*var(--pcs-bs,0)) calc(a*var(--pcs-bs,0) + b*var(--pcs-bc,1))) !important;
+  --select-background-color: oklab(from #0f0e13 clamp(0,l + var(--pcs-bl,0),1) calc(a*var(--pcs-bc,1) - b*var(--pcs-bs,0)) calc(a*var(--pcs-bs,0) + b*var(--pcs-bc,1))) !important;
+  --file-preview-background-color: oklab(from #0f0e13 clamp(0,l + var(--pcs-bl,0),1) calc(a*var(--pcs-bc,1) - b*var(--pcs-bs,0)) calc(a*var(--pcs-bs,0) + b*var(--pcs-bc,1))) !important;
+  --email-message-view-background-color: oklab(from #0f0e13 clamp(0,l + var(--pcs-bl,0),1) calc(a*var(--pcs-bc,1) - b*var(--pcs-bs,0)) calc(a*var(--pcs-bs,0) + b*var(--pcs-bc,1))) !important;
+  --email-message-view-comfort-background-color: oklab(from #0f0e13 clamp(0,l + var(--pcs-bl,0),1) calc(a*var(--pcs-bc,1) - b*var(--pcs-bs,0)) calc(a*var(--pcs-bs,0) + b*var(--pcs-bc,1))) !important;
+  --scrollbar-thumb-color: oklab(from #34323c clamp(0,l + var(--pcs-bl,0),1) calc(a*var(--pcs-bc,1) - b*var(--pcs-bs,0)) calc(a*var(--pcs-bs,0) + b*var(--pcs-bc,1))) !important;
+  --optional-scrollbar-thumb-color: oklab(from #34323c clamp(0,l + var(--pcs-bl,0),1) calc(a*var(--pcs-bc,1) - b*var(--pcs-bs,0)) calc(a*var(--pcs-bs,0) + b*var(--pcs-bc,1))) !important;
 
   /* Sidebar current item */
-  --navigation-current-item-background-color: --pcs-tone-back(rgba(82, 80, 92, 0.28)) !important;
+  --navigation-current-item-background-color: oklab(from rgba(82, 80, 92, 0.28) clamp(0,l + var(--pcs-bl,0),1) calc(a*var(--pcs-bc,1) - b*var(--pcs-bs,0)) calc(a*var(--pcs-bs,0) + b*var(--pcs-bc,1))) !important;
 
   /* Message list */
-  --email-item-read-background-color: --pcs-tone-back(#0a0a0d) !important;
-  --email-item-unread-background-color: --pcs-tone-back(#16151b) !important;
-  --email-item-read-icon-background-color: --pcs-tone-back(#2c2a33) !important;
-  --email-item-unread-icon-background-color: --pcs-tone-back(#2c2a33) !important;
-  --item-checkbox-background-color: --pcs-tone-back(#2c2a33) !important;
+  --email-item-read-background-color: oklab(from #0a0a0d clamp(0,l + var(--pcs-bl,0),1) calc(a*var(--pcs-bc,1) - b*var(--pcs-bs,0)) calc(a*var(--pcs-bs,0) + b*var(--pcs-bc,1))) !important;
+  --email-item-unread-background-color: oklab(from #16151b clamp(0,l + var(--pcs-bl,0),1) calc(a*var(--pcs-bc,1) - b*var(--pcs-bs,0)) calc(a*var(--pcs-bs,0) + b*var(--pcs-bc,1))) !important;
+  --email-item-read-icon-background-color: oklab(from #2c2a33 clamp(0,l + var(--pcs-bl,0),1) calc(a*var(--pcs-bc,1) - b*var(--pcs-bs,0)) calc(a*var(--pcs-bs,0) + b*var(--pcs-bc,1))) !important;
+  --email-item-unread-icon-background-color: oklab(from #2c2a33 clamp(0,l + var(--pcs-bl,0),1) calc(a*var(--pcs-bc,1) - b*var(--pcs-bs,0)) calc(a*var(--pcs-bs,0) + b*var(--pcs-bc,1))) !important;
+  --item-checkbox-background-color: oklab(from #2c2a33 clamp(0,l + var(--pcs-bl,0),1) calc(a*var(--pcs-bc,1) - b*var(--pcs-bs,0)) calc(a*var(--pcs-bs,0) + b*var(--pcs-bc,1))) !important;
 }

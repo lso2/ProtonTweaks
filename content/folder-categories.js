@@ -50,12 +50,12 @@ globalThis.PCS = globalThis.PCS || {};
     link.draggable = false;
     link.dataset.pcsCategory = category.id;
     if (selected) link.dataset.color = category.color;
-    link.innerHTML = '<span class="tab-icon relative shrink-0 flex"><svg viewBox="' + (category.viewBox || '0 0 16 16') +
+    PCS.setMarkup(link, '<span class="tab-icon relative shrink-0 flex"><svg viewBox="' + (category.viewBox || '0 0 16 16') +
       '" class="icon-size-4 shrink-0' + (selected ? ' mail-category-color' : '') + '" role="img" focusable="false" aria-hidden="true">' +
       category.icon + '</svg></span><span class="tab-label-ghost text-sm text-semibold" aria-hidden="true"></span>' +
       '<span class="tab-text flex flex-column justify-center min-w-0"><span class="tab-label text-sm text-ellipsis min-w-0 ' +
       (selected ? 'color-norm' : 'color-weak') + '"></span></span><span dir="ltr" class="tab-badge px-1.5 py-0.5 text-sm ' +
-      (selected ? 'mail-category-color mail-category-count-bg' : 'bg-weak color-weak') + '"></span>';
+      (selected ? 'mail-category-color mail-category-count-bg' : 'bg-weak color-weak') + '"></span>');
     link.querySelector('.tab-label-ghost').textContent = category.name;
     link.querySelector('.tab-label').textContent = category.name;
     const badge = link.querySelector('.tab-badge');

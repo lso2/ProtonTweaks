@@ -25,7 +25,7 @@ globalThis.PCS = globalThis.PCS || {};
     text.className = 'pcs-dd-value';
     const caret = document.createElement('span');
     caret.className = 'pcs-dd-caret';
-    caret.innerHTML = PCS.ICONS.chevronDown;
+    PCS.setMarkup(caret, PCS.ICONS.chevronDown);
     trigger.append(text, caret);
     const menu = document.createElement('div');
     menu.className = 'pcs-dd-menu';

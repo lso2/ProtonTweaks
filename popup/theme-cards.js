@@ -2,7 +2,7 @@
  * Theme cards for the extension popup.
  * Renders the built-in and saved themes (shared/theme-schemes.js) as live preview cards like Proton's theme picker,
  * each drawn with its own color, row and background settings at its Brightness level, plus a Custom card for unsaved
- * settings. Saved themes have a remove button. Colors come from palette-*.css and tone-functions.css.
+ * settings. Saved themes have a remove button. Colors come from palette-*.css and its tone formulas.
  * Globals: PCS.renderThemeCards.
  * Doc: docs/notes/popup/theme-cards.js.md
  */
@@ -67,11 +67,11 @@ globalThis.PCS = globalThis.PCS || {};
     const rad = tone.railHue * Math.PI / 180;
     art.style.setProperty('--pcs-tp-icon', tone.custom || tone.railSet
       ? PCS.toneHex(ICON_BASE[mode], Math.cos(rad) * k, Math.sin(rad) * k, tone.railShift) : ICON_BASE[mode]);
-    art.innerHTML = '<span class="pcs-tp-rail"><span class="pcs-tp-icon"></span><span class="pcs-tp-icon"></span></span>' +
+    PCS.setMarkup(art, '<span class="pcs-tp-rail"><span class="pcs-tp-icon"></span><span class="pcs-tp-icon"></span></span>' +
       '<span class="pcs-tp-side"><span class="pcs-tp-accent"></span><span class="pcs-tp-line"></span>' +
       '<span class="pcs-tp-line pcs-tp-short"></span></span><span class="pcs-tp-main">' +
       '<span class="pcs-tp-row pcs-tp-unread"></span><span class="pcs-tp-row"></span>' +
-      '<span class="pcs-tp-row pcs-tp-unread"></span></span>';
+      '<span class="pcs-tp-row pcs-tp-unread"></span></span>');
     // The Monokai rail (Icon colors Monokai): Mail in violet, Calendar in green (rail-monokai.css).
     if (values.railIconColors === 'monokai') {
       const icons = art.querySelectorAll('.pcs-tp-icon');
@@ -122,7 +122,7 @@ globalThis.PCS = globalThis.PCS || {};
       remove.type = 'button';
       remove.className = 'pcs-theme-remove';
       remove.setAttribute('aria-label', 'Remove ' + entry.name);
-      remove.innerHTML = PCS.ICONS.xmark;
+      PCS.setMarkup(remove, PCS.ICONS.xmark);
       remove.addEventListener('click', () => handlers.onRemove(entry.theme));
       wrap.appendChild(remove);
     });

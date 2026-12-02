@@ -2,8 +2,8 @@
  * Rail icon tone for a custom accent or the Side Rail Solid color.
  * Writes filter#pcs-rail-duotone-tone into the rail's defs: the active muted duotone filter (--pcs-rail-filter) with
  * each step of its scale turned by the rail hue, Saturation and Brightness through PCS.toneHex, the same OKLab turn
- * --pcs-tone-icon() gives the logo and --pcs-tone() the accents. app-rail.css uses it under data-pcs-custom-color or
- * data-pcs-rail-tone.
+ * the --pcs-tone-icon formula gives the logo and --pcs-tone the accents (tools/tone-formulas.js). app-rail.css uses
+ * it under data-pcs-custom-color or data-pcs-rail-tone.
  * Globals: PCS.applyRailTone.
  * Doc: docs/notes/content/rail-tone.js.md
  */

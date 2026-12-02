@@ -3,7 +3,7 @@
  * Applies Carbon's text, field text, logo, promotion banner and shadow values over any Proton theme when <html>
  * carries data-pcs-theme, so light themes turn dark too. theme-dark.css, theme-darker.css and theme-black.css add the
  * backgrounds. Globals: none. The attribute is set by content/page-flags.js.
- * Text goes through --pcs-tone-text() and the rest through --pcs-tone-back() (tone-functions.css).
+ * Text goes through the --pcs-tone-text formula and the rest through --pcs-tone-back (tools/tone-formulas.js).
  * Doc: docs/notes/theme-dark-base.css.md
  */
 
@@ -13,32 +13,32 @@
 [data-pcs-theme] .ui-standard,
 [data-pcs-theme] .ui-prominent {
   color-scheme: dark;
-  --background-invert: --pcs-tone-back(#ffffff) !important;
-  --interaction-weak-contrast: --pcs-tone-back(#ffffff) !important;
-  --text-norm: --pcs-tone-text(#ffffff) !important;
-  --text-weak: --pcs-tone-text(#a7a4b5) !important;
-  --text-hint: --pcs-tone-text(#6d697d) !important;
-  --text-disabled: --pcs-tone-text(#5b576b) !important;
-  --text-invert: --pcs-tone-back(#1c1b24) !important;
-  --field-text-color: --pcs-tone-text(#ffffff) !important;
-  --field-hover-text-color: --pcs-tone-text(#ffffff) !important;
-  --field-focus-text-color: --pcs-tone-text(#ffffff) !important;
-  --field-placeholder-color: --pcs-tone-text(#6d697d) !important;
-  --field-disabled-text-color: --pcs-tone-text(#5b576b) !important;
-  --toolbar-text-color: --pcs-tone-text(#ffffff) !important;
-  --modal-text-color: --pcs-tone-text(#ffffff) !important;
-  --file-preview-text-color: --pcs-tone-text(#ffffff) !important;
+  --background-invert: oklab(from #ffffff clamp(0,l + var(--pcs-bl,0),1) calc(a*var(--pcs-bc,1) - b*var(--pcs-bs,0)) calc(a*var(--pcs-bs,0) + b*var(--pcs-bc,1))) !important;
+  --interaction-weak-contrast: oklab(from #ffffff clamp(0,l + var(--pcs-bl,0),1) calc(a*var(--pcs-bc,1) - b*var(--pcs-bs,0)) calc(a*var(--pcs-bs,0) + b*var(--pcs-bc,1))) !important;
+  --text-norm: color-mix(in oklab,color-mix(in oklab,oklab(from #ffffff l calc(a*var(--pcs-bc,1) - b*var(--pcs-bs,0)) calc(a*var(--pcs-bs,0) + b*var(--pcs-bc,1))),var(--background-norm) var(--pcs-tx-dim,0%)),oklch(from var(--background-norm) clamp(0,(0.6 - l)*1000,1) 0 0) var(--pcs-tx-up,0%)) !important;
+  --text-weak: color-mix(in oklab,color-mix(in oklab,oklab(from #a7a4b5 l calc(a*var(--pcs-bc,1) - b*var(--pcs-bs,0)) calc(a*var(--pcs-bs,0) + b*var(--pcs-bc,1))),var(--background-norm) var(--pcs-tx-dim,0%)),oklch(from var(--background-norm) clamp(0,(0.6 - l)*1000,1) 0 0) var(--pcs-tx-up,0%)) !important;
+  --text-hint: color-mix(in oklab,color-mix(in oklab,oklab(from #6d697d l calc(a*var(--pcs-bc,1) - b*var(--pcs-bs,0)) calc(a*var(--pcs-bs,0) + b*var(--pcs-bc,1))),var(--background-norm) var(--pcs-tx-dim,0%)),oklch(from var(--background-norm) clamp(0,(0.6 - l)*1000,1) 0 0) var(--pcs-tx-up,0%)) !important;
+  --text-disabled: color-mix(in oklab,color-mix(in oklab,oklab(from #5b576b l calc(a*var(--pcs-bc,1) - b*var(--pcs-bs,0)) calc(a*var(--pcs-bs,0) + b*var(--pcs-bc,1))),var(--background-norm) var(--pcs-tx-dim,0%)),oklch(from var(--background-norm) clamp(0,(0.6 - l)*1000,1) 0 0) var(--pcs-tx-up,0%)) !important;
+  --text-invert: oklab(from #1c1b24 clamp(0,l + var(--pcs-bl,0),1) calc(a*var(--pcs-bc,1) - b*var(--pcs-bs,0)) calc(a*var(--pcs-bs,0) + b*var(--pcs-bc,1))) !important;
+  --field-text-color: color-mix(in oklab,color-mix(in oklab,oklab(from #ffffff l calc(a*var(--pcs-bc,1) - b*var(--pcs-bs,0)) calc(a*var(--pcs-bs,0) + b*var(--pcs-bc,1))),var(--background-norm) var(--pcs-tx-dim,0%)),oklch(from var(--background-norm) clamp(0,(0.6 - l)*1000,1) 0 0) var(--pcs-tx-up,0%)) !important;
+  --field-hover-text-color: color-mix(in oklab,color-mix(in oklab,oklab(from #ffffff l calc(a*var(--pcs-bc,1) - b*var(--pcs-bs,0)) calc(a*var(--pcs-bs,0) + b*var(--pcs-bc,1))),var(--background-norm) var(--pcs-tx-dim,0%)),oklch(from var(--background-norm) clamp(0,(0.6 - l)*1000,1) 0 0) var(--pcs-tx-up,0%)) !important;
+  --field-focus-text-color: color-mix(in oklab,color-mix(in oklab,oklab(from #ffffff l calc(a*var(--pcs-bc,1) - b*var(--pcs-bs,0)) calc(a*var(--pcs-bs,0) + b*var(--pcs-bc,1))),var(--background-norm) var(--pcs-tx-dim,0%)),oklch(from var(--background-norm) clamp(0,(0.6 - l)*1000,1) 0 0) var(--pcs-tx-up,0%)) !important;
+  --field-placeholder-color: color-mix(in oklab,color-mix(in oklab,oklab(from #6d697d l calc(a*var(--pcs-bc,1) - b*var(--pcs-bs,0)) calc(a*var(--pcs-bs,0) + b*var(--pcs-bc,1))),var(--background-norm) var(--pcs-tx-dim,0%)),oklch(from var(--background-norm) clamp(0,(0.6 - l)*1000,1) 0 0) var(--pcs-tx-up,0%)) !important;
+  --field-disabled-text-color: color-mix(in oklab,color-mix(in oklab,oklab(from #5b576b l calc(a*var(--pcs-bc,1) - b*var(--pcs-bs,0)) calc(a*var(--pcs-bs,0) + b*var(--pcs-bc,1))),var(--background-norm) var(--pcs-tx-dim,0%)),oklch(from var(--background-norm) clamp(0,(0.6 - l)*1000,1) 0 0) var(--pcs-tx-up,0%)) !important;
+  --toolbar-text-color: color-mix(in oklab,color-mix(in oklab,oklab(from #ffffff l calc(a*var(--pcs-bc,1) - b*var(--pcs-bs,0)) calc(a*var(--pcs-bs,0) + b*var(--pcs-bc,1))),var(--background-norm) var(--pcs-tx-dim,0%)),oklch(from var(--background-norm) clamp(0,(0.6 - l)*1000,1) 0 0) var(--pcs-tx-up,0%)) !important;
+  --modal-text-color: color-mix(in oklab,color-mix(in oklab,oklab(from #ffffff l calc(a*var(--pcs-bc,1) - b*var(--pcs-bs,0)) calc(a*var(--pcs-bs,0) + b*var(--pcs-bc,1))),var(--background-norm) var(--pcs-tx-dim,0%)),oklch(from var(--background-norm) clamp(0,(0.6 - l)*1000,1) 0 0) var(--pcs-tx-up,0%)) !important;
+  --file-preview-text-color: color-mix(in oklab,color-mix(in oklab,oklab(from #ffffff l calc(a*var(--pcs-bc,1) - b*var(--pcs-bs,0)) calc(a*var(--pcs-bs,0) + b*var(--pcs-bc,1))),var(--background-norm) var(--pcs-tx-dim,0%)),oklch(from var(--background-norm) clamp(0,(0.6 - l)*1000,1) 0 0) var(--pcs-tx-up,0%)) !important;
   --shadow-norm-opacity: 0.5 !important;
   --shadow-raised-opacity: 0.44 !important;
   --shadow-lifted-opacity: 0.75 !important;
-  --mini-calendar-today-color: --pcs-tone-back(#ffffff) !important;
-  --logo-text-proton-color: --pcs-tone-back(#ffffff) !important;
-  --logo-text-product-color: --pcs-tone-back(#ffffff) !important;
-  --email-item-read-text-color: --pcs-tone-text(#a7a4b5) !important;
-  --email-item-unread-text-color: --pcs-tone-text(#ffffff) !important;
-  --promotion-text-color: --pcs-tone-back(#ffffff) !important;
-  --promotion-text-weak: --pcs-tone-back(#c1b2ff) !important;
-  --promotion-interaction-hover: --pcs-tone-back(rgba(138, 110, 255, 0.2)) !important;
-  --promotion-background-start: --pcs-tone-back(rgba(138, 110, 255, 0.3)) !important;
-  --promotion-background-end: --pcs-tone-back(rgba(99, 61, 255, 0.1)) !important;
+  --mini-calendar-today-color: oklab(from #ffffff clamp(0,l + var(--pcs-bl,0),1) calc(a*var(--pcs-bc,1) - b*var(--pcs-bs,0)) calc(a*var(--pcs-bs,0) + b*var(--pcs-bc,1))) !important;
+  --logo-text-proton-color: oklab(from #ffffff clamp(0,l + var(--pcs-bl,0),1) calc(a*var(--pcs-bc,1) - b*var(--pcs-bs,0)) calc(a*var(--pcs-bs,0) + b*var(--pcs-bc,1))) !important;
+  --logo-text-product-color: oklab(from #ffffff clamp(0,l + var(--pcs-bl,0),1) calc(a*var(--pcs-bc,1) - b*var(--pcs-bs,0)) calc(a*var(--pcs-bs,0) + b*var(--pcs-bc,1))) !important;
+  --email-item-read-text-color: color-mix(in oklab,color-mix(in oklab,oklab(from #a7a4b5 l calc(a*var(--pcs-bc,1) - b*var(--pcs-bs,0)) calc(a*var(--pcs-bs,0) + b*var(--pcs-bc,1))),var(--background-norm) var(--pcs-tx-dim,0%)),oklch(from var(--background-norm) clamp(0,(0.6 - l)*1000,1) 0 0) var(--pcs-tx-up,0%)) !important;
+  --email-item-unread-text-color: color-mix(in oklab,color-mix(in oklab,oklab(from #ffffff l calc(a*var(--pcs-bc,1) - b*var(--pcs-bs,0)) calc(a*var(--pcs-bs,0) + b*var(--pcs-bc,1))),var(--background-norm) var(--pcs-tx-dim,0%)),oklch(from var(--background-norm) clamp(0,(0.6 - l)*1000,1) 0 0) var(--pcs-tx-up,0%)) !important;
+  --promotion-text-color: oklab(from #ffffff clamp(0,l + var(--pcs-bl,0),1) calc(a*var(--pcs-bc,1) - b*var(--pcs-bs,0)) calc(a*var(--pcs-bs,0) + b*var(--pcs-bc,1))) !important;
+  --promotion-text-weak: oklab(from #c1b2ff clamp(0,l + var(--pcs-bl,0),1) calc(a*var(--pcs-bc,1) - b*var(--pcs-bs,0)) calc(a*var(--pcs-bs,0) + b*var(--pcs-bc,1))) !important;
+  --promotion-interaction-hover: oklab(from rgba(138, 110, 255, 0.2) clamp(0,l + var(--pcs-bl,0),1) calc(a*var(--pcs-bc,1) - b*var(--pcs-bs,0)) calc(a*var(--pcs-bs,0) + b*var(--pcs-bc,1))) !important;
+  --promotion-background-start: oklab(from rgba(138, 110, 255, 0.3) clamp(0,l + var(--pcs-bl,0),1) calc(a*var(--pcs-bc,1) - b*var(--pcs-bs,0)) calc(a*var(--pcs-bs,0) + b*var(--pcs-bc,1))) !important;
+  --promotion-background-end: oklab(from rgba(99, 61, 255, 0.1) clamp(0,l + var(--pcs-bl,0),1) calc(a*var(--pcs-bc,1) - b*var(--pcs-bs,0)) calc(a*var(--pcs-bs,0) + b*var(--pcs-bc,1))) !important;
 }

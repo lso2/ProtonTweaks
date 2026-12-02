@@ -55,7 +55,7 @@
     }
     const found = settingsFrom(data);
     if (!found) {
-      importStatus.textContent = `${file.name} holds no Proton Tweaks settings.`;
+      importStatus.textContent = `${file.name}: no Proton Tweaks settings.`;
       return;
     }
     try {

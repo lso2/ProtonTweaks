@@ -1,20 +1,21 @@
 /*
  * Settings page styles.
  * Side navigation, the page column with its title and cards, buttons, status lines and the footer, in the popup's
- * dark palette. Colors turn with the Theme tab's color settings through tone-functions.css (settings/page-tone.js).
+ * dark palette. Colors turn with the Theme tab's color settings through the tone formulas of tools/tone-formulas.js,
+ * from the variables settings/page-tone.js sets.
  * Globals: CSS custom properties --st-* on :root.
  * Doc: docs/notes/settings.css.md
  */
 
 :root {
-  --st-bg: --pcs-tone-back(#0f0e13);
-  --st-side: --pcs-tone-back(#16151b);
-  --st-card: --pcs-tone-back(#16151b);
-  --st-hover: --pcs-tone-back(#1e1d24);
-  --st-text: --pcs-tone-back(#cfcdd6);
-  --st-text-weak: --pcs-tone-back(#8e8c97);
-  --st-accent: --pcs-tone(#6959a6);
-  --st-accent-hover: --pcs-tone(#7567ad);
+  --st-bg: oklab(from #0f0e13 clamp(0,l + var(--pcs-bl,0),1) calc(a*var(--pcs-bc,1) - b*var(--pcs-bs,0)) calc(a*var(--pcs-bs,0) + b*var(--pcs-bc,1)));
+  --st-side: oklab(from #16151b clamp(0,l + var(--pcs-bl,0),1) calc(a*var(--pcs-bc,1) - b*var(--pcs-bs,0)) calc(a*var(--pcs-bs,0) + b*var(--pcs-bc,1)));
+  --st-card: oklab(from #16151b clamp(0,l + var(--pcs-bl,0),1) calc(a*var(--pcs-bc,1) - b*var(--pcs-bs,0)) calc(a*var(--pcs-bs,0) + b*var(--pcs-bc,1)));
+  --st-hover: oklab(from #1e1d24 clamp(0,l + var(--pcs-bl,0),1) calc(a*var(--pcs-bc,1) - b*var(--pcs-bs,0)) calc(a*var(--pcs-bs,0) + b*var(--pcs-bc,1)));
+  --st-text: oklab(from #cfcdd6 clamp(0,l + var(--pcs-bl,0),1) calc(a*var(--pcs-bc,1) - b*var(--pcs-bs,0)) calc(a*var(--pcs-bs,0) + b*var(--pcs-bc,1)));
+  --st-text-weak: oklab(from #8e8c97 clamp(0,l + var(--pcs-bl,0),1) calc(a*var(--pcs-bc,1) - b*var(--pcs-bs,0)) calc(a*var(--pcs-bs,0) + b*var(--pcs-bc,1)));
+  --st-accent: oklab(from #6959a6 clamp(0,l + var(--pcs-tl,0),1) calc(a*var(--pcs-tc,1) - b*var(--pcs-ts,0)) calc(a*var(--pcs-ts,0) + b*var(--pcs-tc,1)));
+  --st-accent-hover: oklab(from #7567ad clamp(0,l + var(--pcs-tl,0),1) calc(a*var(--pcs-tc,1) - b*var(--pcs-ts,0)) calc(a*var(--pcs-ts,0) + b*var(--pcs-tc,1)));
   /* Black or white, whichever reads on the accent */
   --st-on-accent: oklch(from var(--st-accent) clamp(0.2, (0.74 - l) * 1000, 1) 0 0);
   --st-knob: #e6e4ec;

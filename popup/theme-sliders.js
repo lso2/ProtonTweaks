@@ -58,7 +58,7 @@ globalThis.PCS = globalThis.PCS || {};
     return Math.round((factor !== null ? factor : 1) / 0.03);
   }
 
-  // The popup's colors (popup.css) go through tone-functions.css, which reads these.
+  // The popup's colors (popup.css) go through the tone formulas, which read these.
   function setTone(settings) {
     const root = document.documentElement;
     Object.entries(PCS.toneVars(PCS.themeTone(settings))).forEach(([name, value]) => {

@@ -3,10 +3,11 @@
 ![Brave](https://img.shields.io/badge/Brave-1.81%2B-ff5500.svg?logo=brave&logoColor=white)
 ![Chrome](https://img.shields.io/badge/Chrome-139%2B-4285F4.svg?logo=googlechrome&logoColor=white)
 ![Chromium](https://img.shields.io/badge/Chromium-139%2B-569bda.svg?logo=chromium&logoColor=white)
+![Firefox](https://img.shields.io/badge/Firefox-142%2B-FF7139.svg?logo=firefoxbrowser&logoColor=white)
 ![Proton Mail](https://img.shields.io/badge/Proton_Mail-5.0%2B-6d4aff.svg?logo=protonmail&logoColor=white)
 ![License](https://img.shields.io/badge/License-Proprietary-orange.svg)
 
-A Chrome extension that customizes Proton Mail's layout and colors and adds a rail of Proton's apps on the left. Every setting applies live from the toolbar popup or from Proton's own settings panel, with no page reload. Settings are stored in your browser, with no account and no data collection.
+A browser extension for Chrome and Firefox that customizes Proton Mail's layout and colors and adds a rail of Proton's apps on the left. Every setting applies live from the toolbar popup or from Proton's own settings panel. Settings are stored in your browser, with no account and no data collection.
 
 See [CHANGELOG.md](CHANGELOG.md) for release notes.
 
@@ -27,17 +28,17 @@ Proton Tweaks reworks Proton Mail's look and layout with:
 - **Themes**: Default, Starlight, Lagoon, Monokai, Shadow, and Midnight, with live preview cards and your own saved themes
 - **Brightness**: White, Light, Dark, Darker, Darkest, or Black, with pure black backgrounds at Black
 - **Color Controls**: Hue, Saturation, and Brightness for the accents, borders, checkboxes, rail icons, and the Proton Mail logo
-- **Saved Colors**: Name a color and switch back to it with one click
+- **Saved Colors**: Save your own color schemes
 - **Unread Mail Rows**: Colored unread rows with their own Hue, Saturation, and Brightness
-- **Density**: More compact and Extra compact, also listed in Proton's own Density menu
+- **Density**: Proton's density, More compact, or Extra compact
 - **Compact Header**: The select box, folder name, Unread, Filter, and page arrows in one row
 - **Category Tabs in Folders**: Primary, Social, Promotions, and the other category tabs in folder and label views
-- **Side Panels Inside the Mail List**: Calendar, Contacts, and the other side panels placed under the toolbar and tabs
+- **Side Panels Inside the Mail List**: Calendar, Contacts, and the other side panels
 - **Sidebar Sections**: Mailboxes, Folders, Labels, and Views in any order, with any section or item hidden
-- **New Message Button**: + New, Proton's button, an icon, a plus, Compose, or your own text
+- **New Message Button**: + New, Proton's button, icon, plus, Compose, or your own text
 - **Side Rail**: Proton's apps and side panels in a rail on the left, in Mail and in Proton's other web apps
 - **Icon Colors**: Proton's own icon colors, one solid color, or a Monokai color for each app
-- **Proton Settings Panel**: Brightness, Mail rows, a Custom theme tile, and the main switches in Proton's own settings panel
+- **Proton Settings Panel**: Brightness, Mail rows, Custom theme tile, and main switches in Proton's own settings panel
 - **Import/Export**: Every setting, saved theme, and saved color in one JSON file
 - **Private**: One permission (`storage`), no analytics, no account, and nothing loaded from outside proton.me
 
@@ -53,7 +54,8 @@ View the walkthrough video on YouTube:
 
 - [Step 1: Download Extension](#step-1-download-extension)
 - [Step 2: Load in Chrome](#step-2-load-in-chrome)
-- [Step 3: Open the Popup](#step-3-open-the-popup)
+- [Step 3: Load in Firefox](#step-3-load-in-firefox)
+- [Step 4: Open the Popup](#step-4-open-the-popup)
 
 </details>
 
@@ -98,7 +100,8 @@ View the walkthrough video on YouTube:
 - [Brightness does not switch Proton's theme](#brightness-does-not-switch-protons-theme)
 - [The popup previews show Carbon](#the-popup-previews-show-carbon)
 - [The Docs home pages are light](#the-docs-home-pages-are-light)
-- [Import shows "holds no Proton Tweaks settings"](#import-shows-holds-no-proton-tweaks-settings)
+- [Import shows "no Proton Tweaks settings"](#import-shows-no-proton-tweaks-settings)
+- [Proton's own logo colors in Firefox 142 to 154](#protons-own-logo-colors-in-firefox-142-to-154)
 
 </details>
 
@@ -112,11 +115,33 @@ Install the [Extension](https://chromewebstore.google.com/detail/proton-tweaks/d
 
 [![Chrome Web Store](https://img.shields.io/badge/Chrome_Web_Store-2b79d9?style=for-the-badge&logo=chromewebstore&logoColor=white)](https://chromewebstore.google.com/detail/proton-tweaks/dpfgmnjpghkacpfconkkpapnmolmlpfn)
 
-### Step 2: Open the Popup
+Manual Install:
+
+```bash
+git clone https://github.com/lso2/protontweaks.git
+```
+
+Or download and extract the ZIP file.
+
+### Step 2: Load in Chrome
+
+1. Open Chrome and navigate to `chrome://extensions/`
+2. Enable **Developer mode** (toggle in top-right corner)
+3. Click **Load unpacked**
+4. Select the cloned or extracted folder with `manifest.json`
+5. The extension icon (droplet) is in the puzzle piece menu until it is pinned to the toolbar
+
+### Step 3: Load in Firefox
+
+1. Open Firefox and navigate to `about:debugging#/runtime/this-firefox`
+2. Click **Load Temporary Add-on** and select `manifest.json` in the cloned or extracted folder
+3. The extension icon (droplet) appears in the puzzle piece menu until it is pinned to the toolbar. Temporary add-ons are removed when Firefox closes
+
+### Step 4: Open the Popup
 
 1. Open Proton Mail at [mail.proton.me](https://mail.proton.me), and reload any Proton tab that was open before the install
 2. Click the droplet icon to open the popup
-3. Pick a theme on the **Theme** tab. Every change applies to Proton Mail live, with no page reload
+3. Pick a theme on the **Theme** tab. Every change applies to Proton Mail live
 
 ## Usage
 
@@ -132,7 +157,7 @@ Install the [Extension](https://chromewebstore.google.com/detail/proton-tweaks/d
 ### Themes
 
 - Click a preview card for **Default**, **Starlight**, **Lagoon**, **Monokai**, **Shadow**, or **Midnight**
-- **Brightness**: White, Light, Dark, Darker, Darkest, or Black, with Proton's theme switched where needed. Black has pure black backgrounds
+- **Brightness**: White, Light, Dark, Darker, Darkest, or Black. Black has pure black backgrounds
 - Type a name under the cards and click **Save** to store every Theme tab setting, the Brightness level, and the Side Rail icon colors as your own theme
 - After changing a saved theme's settings, click **Update** to write the changes into it
 - Click the **Custom** card to return to the unsaved settings a theme pick replaced
@@ -160,14 +185,14 @@ Install the [Extension](https://chromewebstore.google.com/detail/proton-tweaks/d
 
 ![Category tabs in a folder, with More compact density in Proton's settings panel](screens/03-folders.png)
 
-- **Density**: Proton's own density, **More compact** (the default), or **Extra compact**. Proton's own Density menu lists the same 2 extra choices
-- **Compact header**: the select box, folder name, Unread, Filter, and page arrows in one row, in wide and narrow windows
-- **Sidebar density**: Default, More compact, or Extra compact, set apart from Density
-- **Compact header rows** and **Compact mail rows**: the 2 switches each Density choice sets, adjustable on their own
-- **Hide storage meter**, in Mail and in Proton's other web apps
+- **Density**: Proton's own density, **More compact** (the default), or **Extra compact**. The same 2 extra choices are in Proton's own Density menu
+- **Compact header**: the select box, folder name, Unread, Filter, and page arrows in one row
+- **Sidebar density**: Default, More compact, or Extra compact
+- **Compact header rows** and **Compact mail rows**: 2 separate switches. Each Density choice sets both
+- **Hide storage meter** in Mail and in Proton's other web apps
 - **Hide category tab text**
 - **Category tabs in folders**: Primary, Social, Promotions, and the other category tabs in folder and label views, on by default
-- **Side panels inside the mail list**: Calendar, Contacts, and the other side panels placed inside the mail list, under the toolbar and tabs, on by default
+- **Side panels inside the mail list**: Calendar, Contacts, and the other side panels under the toolbar and tabs, on by default
 
 ### Sidebar
 
@@ -199,11 +224,11 @@ Install the [Extension](https://chromewebstore.google.com/detail/proton-tweaks/d
 
 ![Brightness in Proton's settings panel](screens/04-settings-panel.png)
 
-Proton Mail's gear icon opens Proton's settings panel, with these Proton Tweaks rows in Proton's own cards:
+Clicking Proton Mail's gear icon opens Proton's settings panel. Proton Tweaks adds these rows to Proton's own cards:
 
-- **Theme**: **Brightness**, a **Custom** tile with the popup's color settings, **Muted color**, and **Color unread rows**
+- **Theme**: **Brightness**, **Custom** tile with the popup's color settings, **Muted color**, and **Color unread rows**
 - **Density**: More compact and Extra compact in Proton's own Density menu
-- **Mail rows**: Default matches Density, or Compact, More compact, or Extra compact for the message list alone
+- **Mail rows**: Default, Compact, More compact, or Extra compact
 - **Compact header** and **Apps on the left** at the end of the layout card
 
 ### Settings Page
@@ -226,7 +251,7 @@ chrome.storage.local
 ├── pcsProtonDensity     # Proton's own Density, for the Layout tab
 ├── pcsAppsButtonHosts   # Proton apps with an applications button
 ├── pcsMailColors        # Proton Mail's theme colors, for the Docs home pages
-└── pcsThemeRequest      # A Brightness pick waiting for a Proton Mail tab
+└── pcsThemeRequest      # A Brightness pick not yet applied in a Proton Mail tab
 ```
 
 ### Privacy & Security
@@ -247,7 +272,7 @@ The exported file is named `proton-tweaks-settings-YYYY-MM-DD.json`. With every 
 ```json
 {
   "app": "Proton Tweaks",
-  "version": "2.12.1",
+  "version": "2.12.2",
   "exported": "2026-11-30T15:45:00.000Z",
   "settings": {
     "sectionOrder": ["main", "folders", "labels", "views"],
@@ -310,8 +335,8 @@ The exported file is named `proton-tweaks-settings-YYYY-MM-DD.json`. With every 
 }
 ```
 
-- Hue values run from -180 to 180 degrees. Saturation and Brightness values run from 0 to 100, with 50 as no change for Brightness and `null` as Auto
-- **Import settings** takes an exported file, a copy of `chrome.storage.local` with its `pcsSettings` key, or a bare settings object
+- Hue values are -180 to 180 degrees. Saturation and Brightness values are 0 to 100, with 50 as no change for Brightness and `null` as Auto
+- Files for **Import settings**: an exported file, a copy of `chrome.storage.local` with its `pcsSettings` key, or a bare settings object
 - On import, missing values are set to their defaults, and numbers are limited to their ranges
 
 ## Browser Compatibility
@@ -322,15 +347,15 @@ The exported file is named `proton-tweaks-settings-YYYY-MM-DD.json`. With every 
 | Edge | 139+ | Full support |
 | Brave | 1.81+ | Full support |
 | Opera | 123+ | Full support |
-| Firefox | No | No CSS `@function` support |
-| Safari | No | No CSS `@function` support |
+| Firefox | 142+ | The logo color needs 155+ |
+| Safari | No | No Safari build |
 
-Every color setting is built on CSS custom functions (`@function`), first shipped in Chromium 139.
+Chrome and Firefox load the same folder. Every color setting is relative color CSS (`oklab(from ...)`), with its formula written out in full from `tools/tone-formulas.js`.
 
 ## Troubleshooting
 
 ### Settings do not show on an open Proton tab
-- Chrome adds the extension's scripts only to Proton pages loaded after the extension was installed or reloaded
+- The extension's scripts are added only to Proton pages loaded after the extension was installed or reloaded
 - Reload the Proton tab
 
 ### The side rail is missing in a Proton app
@@ -351,9 +376,13 @@ Every color setting is built on CSS custom functions (`@function`), first shippe
 - The Docs home pages are dark only while Proton Mail has a dark theme
 - Mail's colors are recorded in a Proton Mail tab. Open Proton Mail once, then reload the Docs page
 
-### Import shows "holds no Proton Tweaks settings"
+### Import shows "no Proton Tweaks settings"
 - The file must be a Proton Tweaks export, a copy of `chrome.storage.local` with its `pcsSettings` key, or a settings object
-- A file that is not JSON shows the parse error under **Import settings**
+- For a file that is not JSON, the parse error appears under **Import settings**
+
+### Proton's own logo colors in Firefox 142 to 154
+- Proton's logo is toned through CSS `attr()` with a type, first shipped in Firefox 155
+- Firefox 142 to 154 shows Proton's own logo colors, and every other color setting applies
 
 ## Contributing
 

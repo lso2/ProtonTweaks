@@ -1,13 +1,15 @@
 /*
  * Palette builder for Proton Tweaks.
- * Writes palette-light.css, palette-dark.css, muted-prominent.css and content/rail-duotone.js from Proton's
- * theme colors and the approved Carbon muted palette. Run with: node extension/tools/build-palettes.js
+ * Writes palette-light.css, palette-prominent.css, palette-dark.css, muted-prominent.css and content/rail-duotone.js
+ * from Proton's theme colors and the approved Carbon muted palette, with the tone formulas of tools/tone-formulas.js.
+ * Run with: node extension/tools/build-palettes.js
  * Globals: none (Node script).
  * Doc: docs/notes/tools/build-palettes.js.md
  */
 
 const fs = require('fs');
 const path = require('path');
+const { toneCss } = require('./tone-formulas');
 
 const EXT_ROOT = path.resolve(__dirname, '..');
 
@@ -269,23 +271,23 @@ function lightFilterUrl(theme) {
 
 /* ---------- CSS output ---------- */
 
-// Muted tokens go through --pcs-tone() and theme neutrals through --pcs-tone-back() (tone-functions.css), which
-// turn them by the Hue and Saturation sliders. Unset, the color is the fixed value.
+// Muted tokens take the --pcs-tone formula and theme neutrals the --pcs-tone-back formula (tools/tone-formulas.js),
+// which turn them by the Hue and Saturation sliders. Unset, the color is the fixed value.
 function tone(value) {
-  return /^(#|rgba?\()/.test(value) ? `--pcs-tone(${value})` : value;
+  return /^(#|rgba?\()/.test(value) ? toneCss('--pcs-tone', value) : value;
 }
 
 function toneBack(value) {
-  return /^(#|rgba?\()/.test(value) ? `--pcs-tone-back(${value})` : value;
+  return /^(#|rgba?\()/.test(value) ? toneCss('--pcs-tone-back', value) : value;
 }
 
 // Unread row colors take Hue and Saturation but not the accent Brightness (2.10.0); text takes Text brightness.
 function toneRow(value) {
-  return /^(#|rgba?\()/.test(value) ? `--pcs-tone-row(${value})` : value;
+  return /^(#|rgba?\()/.test(value) ? toneCss('--pcs-tone-row', value) : value;
 }
 
 function toneText(value) {
-  return /^(#|rgba?\()/.test(value) ? `--pcs-tone-text(${value})` : value;
+  return /^(#|rgba?\()/.test(value) ? toneCss('--pcs-tone-text', value) : value;
 }
 
 function block(selector, tokens, filter) {
@@ -323,7 +325,8 @@ function standard(...conditions) {
 function lightCss() {
   const out = [header('palette-light.css', [
     'Color tokens (--pcs-mc-*, mrow, sel, msel, plain, mplain) on light Proton themes.',
-    'Theme rules follow the default rule. palette-dark.css loads next and replaces them on dark backgrounds.',
+    'Theme rules follow the default rule. palette-prominent.css loads next, then palette-dark.css, which replaces',
+    'them on dark backgrounds.',
     'The popup sets data-pcs-preview and the same attributes on its theme previews.',
     'Globals: none. Proton sets data-theme-name on <html>.'])];
   out.push('/* Default: Proton (also used before Proton names its theme). */');
@@ -331,7 +334,14 @@ function lightCss() {
   ['Snow', 'Classic', 'Legacy', 'Ivory'].forEach(name => {
     out.push(block(standard(`[data-theme-name="${name}"]`), lightTokens(THEMES[name].light), lightFilterUrl(THEMES[name])));
   });
-  out.push('/* Sidebars that Proton draws dark inside a light theme. The app rail carries .ui-prominent too. */');
+  return out.join('\n');
+}
+
+function lightProminentCss() {
+  const out = [header('palette-prominent.css', [
+    'Color tokens (--pcs-mc-*) of the sidebars Proton draws dark inside a light theme (.ui-prominent).',
+    'The app rail carries .ui-prominent too. Loads after palette-light.css and before palette-dark.css.',
+    'Globals: none. Proton sets data-theme-name on <html>.'])];
   Object.keys(THEMES).filter(name => THEMES[name].prominent).forEach(name => {
     const dark = darkTokens(THEMES[name].dark && THEMES[name]);
     out.push(block(`:where([data-theme-name="${name}"] .ui-prominent)`, { mc: dark.mc, accent: dark.accent },
@@ -343,7 +353,8 @@ function lightCss() {
 function darkCss() {
   const out = [header('palette-dark.css', [
     'Color tokens on dark backgrounds: dark Proton themes, and any theme with the Dark or Darker card.',
-    'Loads after palette-light.css. Same names as there. Carbon values are the approved muted palette.',
+    'Loads after palette-light.css and palette-prominent.css. Same names as there. Carbon values are the approved',
+    'muted palette.',
     'Globals: none. Proton sets data-theme-mode and data-theme-name, content/page-flags.js sets data-pcs-theme.'])];
   out.push('/* Proton\'s purple: Carbon, and Proton, Snow and Ivory with Dark or Darker. */');
   out.push(block(standard('[data-theme-mode="dark"]', '[data-pcs-theme]'), darkTokens(), filterUrl()));
@@ -398,6 +409,7 @@ function duotoneJs() {
 
 const outputs = {
   'palette-light.css': lightCss(),
+  'palette-prominent.css': lightProminentCss(),
   'palette-dark.css': darkCss(),
   'muted-prominent.css': prominentCss(),
   'content/rail-duotone.js': duotoneJs()

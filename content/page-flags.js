@@ -30,7 +30,7 @@ PCS.applyPageFlags = function (settings) {
   else root.removeAttribute('data-pcs-palette');
   // Per-app Monokai rail icon colors (rail-monokai.css) while Icon colors is Monokai.
   root.toggleAttribute('data-pcs-rail-monokai', settings.railIconColors === 'monokai');
-  // Cosine, sine, lightness and text mix values for the tone functions in tone-functions.css.
+  // Cosine, sine, lightness and text mix values for the tone formulas (tools/tone-formulas.js).
   Object.entries(PCS.toneVars(tone)).forEach(([name, value]) => setVar(name, value));
   // Unread row color strength: below 50 the fill fades toward the background, above 50 its chroma rises.
   const strength = settings.unreadRowStrength;

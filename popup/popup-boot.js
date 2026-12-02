@@ -104,7 +104,7 @@
     if (!COMPOSE_GLYPHS[value]) return document.createTextNode(text);
     const glyph = document.createElement('span');
     glyph.className = 'pcs-seg-glyph';
-    glyph.innerHTML = PCS.ICONS[COMPOSE_GLYPHS[value]];
+    PCS.setMarkup(glyph, PCS.ICONS[COMPOSE_GLYPHS[value]]);
     return glyph;
   }
 

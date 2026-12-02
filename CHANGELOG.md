@@ -1,10 +1,15 @@
 # Changelog
 
+## 2.12.2 (2026-11-30)
+
+- One package for Chrome and Firefox.
+
 ## 2.12.1 (2026-11-30)
 
 - Popup footer with the version, a GitHub link, and Buy me a coffee.
 - README for the GitHub repository.
 - License permission requests go to GitHub Issues.
+- Firefox support, from Firefox 142.
 
 ## 2.12.0 (2026-11-28)
 

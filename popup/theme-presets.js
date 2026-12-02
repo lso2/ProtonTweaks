@@ -91,7 +91,7 @@ globalThis.PCS = globalThis.PCS || {};
     remove.type = 'button';
     remove.className = 'pcs-preset-remove';
     remove.setAttribute('aria-label', 'Remove ' + preset.name);
-    remove.innerHTML = PCS.ICONS.xmark;
+    PCS.setMarkup(remove, PCS.ICONS.xmark);
     remove.addEventListener('click', () => saveSettings(s => {
       s.themePresets = s.themePresets.filter(p => p.name !== preset.name);
     }));

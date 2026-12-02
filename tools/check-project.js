@@ -1,13 +1,15 @@
 /*
  * Project checker for the Proton Tweaks extension.
  * Compares every file under extension/ against the load lists in manifest.json, popup.html and settings.html, and checks
- * file size, header doc pointers, orphaned docs and stray files. Run with: node extension/tools/check-project.js
+ * file size, header doc pointers, orphaned docs, stray files and the tone formulas (tools/check-tones.js).
+ * Run with: node extension/tools/check-project.js
  * Globals: none (Node script).
  * Doc: docs/notes/tools/check-project.js.md
  */
 
 const fs = require('fs');
 const path = require('path');
+const { checkTones } = require('./check-tones');
 
 // extension/ is loaded by Chrome. docs/ sits next to it in the project folder.
 const EXT_ROOT = path.resolve(__dirname, '..');
@@ -15,6 +17,8 @@ const PROJECT_ROOT = path.resolve(EXT_ROOT, '..');
 const DOCS_DIR = 'docs/notes';
 const MAX_BYTES = 30 * 1024;
 const DEV_TOOLS = ['tools/check-project.js', 'tools/build-palettes.js',
+  // The tone formulas and their check (docs/notes/tools/tone-formulas.js.md).
+  'tools/tone-formulas.js', 'tools/check-tones.js',
   // Store screenshots, promo images and demo video (docs/store-media/README.md).
   'tools/store/brand-mark.js', 'tools/store/capture-skeleton.js', 'tools/store/compose.js', 'tools/store/demo-browser.js',
   'tools/store/demo-content.js', 'tools/store/demo-mailbox.js', 'tools/store/promo-images.js', 'tools/store/screen-input.js',
@@ -74,10 +78,12 @@ const sources = walk(EXT_ROOT, EXT_ROOT, []);
 const docsRoot = path.join(PROJECT_ROOT, DOCS_DIR);
 const docs = fs.existsSync(docsRoot) ? walk(docsRoot, docsRoot, []).filter(f => f.endsWith('.md')) : [];
 
-// Files in the project folder outside extension/ and docs/.
+// Files in the project folder outside extension/ and docs/. Store packages (proton-tweaks-<version>.zip) are placed at
+// its top level (docs/store-media/README.md).
+const PACKAGE = /^proton-tweaks-[\w.-]+\.zip$/;
 const extName = path.basename(EXT_ROOT);
 walk(PROJECT_ROOT, PROJECT_ROOT, [])
-  .filter(f => !f.startsWith(extName + '/') && !f.startsWith('docs/'))
+  .filter(f => !f.startsWith(extName + '/') && !f.startsWith('docs/') && !PACKAGE.test(f))
   .forEach(f => issues.push(`stray: ${f} is in the project folder outside ${extName}/ and docs/`));
 
 sources.forEach(f => {
@@ -104,6 +110,8 @@ docs.forEach(d => {
   const source = d.slice(0, -'.md'.length);
   if (!fs.existsSync(path.join(EXT_ROOT, source))) issues.push(`orphan doc: ${DOCS_DIR}/${d} has no source file ${extName}/${source}`);
 });
+
+checkTones(EXT_ROOT).forEach(line => issues.push(`tone: ${line}`));
 
 issues.forEach(line => console.log('check-project: ' + line));
 console.log(`check-project: ${sources.length} source files, ${docs.length} docs, ${loaded.size} load entries, ${issues.length} issues`);

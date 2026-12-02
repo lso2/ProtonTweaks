@@ -56,7 +56,7 @@ globalThis.PCS = globalThis.PCS || {};
 
       const handle = el('button', 'pcs-icon-btn pcs-handle');
       handle.type = 'button';
-      handle.innerHTML = PCS.ICONS.grip;
+      PCS.setMarkup(handle, PCS.ICONS.grip);
       handle.setAttribute('aria-label', 'Move ' + name);
       handle.title = 'Reorder';
       row.appendChild(handle);
@@ -67,14 +67,14 @@ globalThis.PCS = globalThis.PCS || {};
 
       const expand = el('button', 'pcs-icon-btn pcs-expand');
       expand.type = 'button';
-      expand.innerHTML = open ? PCS.ICONS.chevronDown : PCS.ICONS.chevronRight;
+      PCS.setMarkup(expand, open ? PCS.ICONS.chevronDown : PCS.ICONS.chevronRight);
       expand.setAttribute('aria-expanded', String(open));
       expand.setAttribute('aria-controls', items.id);
       expand.setAttribute('aria-label', name + ' items');
       expand.addEventListener('click', () => {
         const nowOpen = items.hidden;
         items.hidden = !nowOpen;
-        expand.innerHTML = nowOpen ? PCS.ICONS.chevronDown : PCS.ICONS.chevronRight;
+        PCS.setMarkup(expand, nowOpen ? PCS.ICONS.chevronDown : PCS.ICONS.chevronRight);
         expand.setAttribute('aria-expanded', String(nowOpen));
         if (nowOpen) expandedIds.add(id); else expandedIds.delete(id);
       });

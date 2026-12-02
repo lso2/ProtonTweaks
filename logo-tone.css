@@ -1,15 +1,16 @@
 /*
  * Proton's logo with the Theme tab's color.
- * Turns each color of the application logo in Proton's logo bar (gradient stops and plain fills) through
- * --pcs-tone-icon() while <html> carries data-pcs-custom-color: the OKLab turn the accents and the rail icons take.
- * The wordmark's product name is var(--primary), which content/theme-tone.js already turns.
+ * Each color of the application logo in Proton's logo bar (gradient stops and plain fills) is turned through the
+ * --pcs-tone-icon formula (tools/tone-formulas.js) while <html> has data-pcs-custom-color. The accents and the rail
+ * icons have the same OKLab turn.
+ * The wordmark's product name is var(--primary), already turned by content/theme-tone.js.
  * Globals: none. The attribute and the turn values are set by content/page-flags.js.
  * Doc: docs/notes/logo-tone.css.md
  */
 
 html[data-pcs-custom-color] .logo-container > a svg stop[stop-color^="#"] {
-  stop-color: --pcs-tone-icon(attr(stop-color type(<color>)));
+  stop-color: oklab(from attr(stop-color type(<color>)) clamp(0,l + var(--pcs-tl,0),1) calc(a*var(--pcs-ic,1) - b*var(--pcs-is,0)) calc(a*var(--pcs-is,0) + b*var(--pcs-ic,1)));
 }
 html[data-pcs-custom-color] .logo-container > a svg [fill^="#"] {
-  fill: --pcs-tone-icon(attr(fill type(<color>)));
+  fill: oklab(from attr(fill type(<color>)) clamp(0,l + var(--pcs-tl,0),1) calc(a*var(--pcs-ic,1) - b*var(--pcs-is,0)) calc(a*var(--pcs-is,0) + b*var(--pcs-ic,1)));
 }

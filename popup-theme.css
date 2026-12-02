@@ -6,7 +6,7 @@
  * Doc: docs/notes/popup-theme.css.md
  */
 
-/* Theme cards: previews in rows of three. Colors come from palette-*.css and tone-functions.css through each
+/* Theme cards: previews in rows of three. Their colors are set by palette-*.css and its tone formulas through each
    preview's attributes and tone variables (popup/theme-cards.js). */
 .pcs-theme-cards {
   display: grid;
@@ -47,7 +47,7 @@
   block-size: 40px;
   overflow: hidden;
   border-radius: 5px;
-  background: --pcs-tone-back(var(--pcs-tp-main));
+  background: oklab(from var(--pcs-tp-main) clamp(0,l + var(--pcs-bl,0),1) calc(a*var(--pcs-bc,1) - b*var(--pcs-bs,0)) calc(a*var(--pcs-bs,0) + b*var(--pcs-bc,1)));
 }
 /* The app rail, with two icons in the rail icon color */
 .pcs-tp-rail {
@@ -57,7 +57,7 @@
   gap: 3px;
   inline-size: 12%;
   padding-block-start: 5px;
-  background: --pcs-tone-back(var(--pcs-tp-side));
+  background: oklab(from var(--pcs-tp-side) clamp(0,l + var(--pcs-bl,0),1) calc(a*var(--pcs-bc,1) - b*var(--pcs-bs,0)) calc(a*var(--pcs-bs,0) + b*var(--pcs-bc,1)));
 }
 .pcs-tp-icon {
   inline-size: 5px;
@@ -71,7 +71,7 @@
   gap: 3px;
   inline-size: 30%;
   padding: 5px 4px;
-  background: --pcs-tone-back(var(--pcs-tp-side));
+  background: oklab(from var(--pcs-tp-side) clamp(0,l + var(--pcs-bl,0),1) calc(a*var(--pcs-bc,1) - b*var(--pcs-bs,0)) calc(a*var(--pcs-bs,0) + b*var(--pcs-bc,1)));
 }
 .pcs-tp-accent {
   block-size: 4px;
@@ -84,7 +84,7 @@
 .pcs-tp-line {
   block-size: 2px;
   border-radius: 1px;
-  background: --pcs-tone-back(var(--pcs-tp-line));
+  background: oklab(from var(--pcs-tp-line) clamp(0,l + var(--pcs-bl,0),1) calc(a*var(--pcs-bc,1) - b*var(--pcs-bs,0)) calc(a*var(--pcs-bs,0) + b*var(--pcs-bc,1)));
 }
 .pcs-tp-short {
   inline-size: 60%;
@@ -99,13 +99,13 @@
 .pcs-tp-row {
   block-size: 6px;
   border-radius: 2px;
-  background: --pcs-tone-back(var(--pcs-tp-line));
+  background: oklab(from var(--pcs-tp-line) clamp(0,l + var(--pcs-bl,0),1) calc(a*var(--pcs-bc,1) - b*var(--pcs-bs,0)) calc(a*var(--pcs-bs,0) + b*var(--pcs-bc,1)));
 }
 /* Unread rows at the card's strength, the way color-unread-rows.css draws them on Proton's page */
 [data-pcs-color-unread-rows] .pcs-tp-unread {
   background: color-mix(in oklab,
     oklab(from var(--pcs-mrow-fill) l calc(a * var(--pcs-unread-boost, 1)) calc(b * var(--pcs-unread-boost, 1)))
-    var(--pcs-unread-mix, 100%), --pcs-tone-back(var(--pcs-tp-main)));
+    var(--pcs-unread-mix, 100%), oklab(from var(--pcs-tp-main) clamp(0,l + var(--pcs-bl,0),1) calc(a*var(--pcs-bc,1) - b*var(--pcs-bs,0)) calc(a*var(--pcs-bs,0) + b*var(--pcs-bc,1))));
 }
 .pcs-theme-name {
   overflow: hidden;
@@ -156,7 +156,7 @@
   flex: none;
   inline-size: 66px;
 }
-/* Track in the switch-off color with the accent thumb, drawn by hand since Chrome's own track is light grey.
+/* Chrome's own track is light grey. Here the track is drawn by hand in the switch-off color, with the accent thumb.
    popup/monokai-controls.js sets --pcs-slider-on and --pcs-slider-hover for the Monokai palette. */
 .pcs-range {
   flex: 1;
@@ -185,6 +185,26 @@
 }
 .pcs-range:hover::-webkit-slider-thumb,
 .pcs-range:active::-webkit-slider-thumb {
+  background: var(--pcs-slider-hover, var(--pcs-accent-hover));
+}
+/* Firefox's range parts: the same track and thumb. In Firefox the thumb is centered on the track itself.
+   In Chrome a rule with an unknown selector is discarded whole, and each rule here is separate. */
+.pcs-range::-moz-range-track {
+  block-size: 4px;
+  border-radius: 2px;
+  background: var(--pcs-control-off);
+}
+.pcs-range::-moz-range-thumb {
+  inline-size: 14px;
+  block-size: 14px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--pcs-slider-on, var(--pcs-accent));
+}
+.pcs-range:hover::-moz-range-thumb {
+  background: var(--pcs-slider-hover, var(--pcs-accent-hover));
+}
+.pcs-range:active::-moz-range-thumb {
   background: var(--pcs-slider-hover, var(--pcs-accent-hover));
 }
 .pcs-slider-value {
@@ -218,7 +238,7 @@
   cursor: default;
 }
 
-/* Muted color while a Saturation is set: it has no effect, so its row is hidden */
+/* With a Saturation set, Muted color has no effect and its row is hidden */
 .pcs-row[hidden] {
   display: none;
 }

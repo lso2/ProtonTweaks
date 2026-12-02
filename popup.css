@@ -6,20 +6,21 @@
  * Doc: docs/notes/popup.css.md
  */
 
-/* Colors turn with Hue and Saturation through tone-functions.css (popup/theme-sliders.js sets the variables):
-   neutrals by --pcs-tone-back(), the accent by --pcs-tone(), as the content scripts do for Proton's colors. */
+/* Colors turn with Hue and Saturation through the tone formulas of tools/tone-formulas.js (popup/theme-sliders.js
+   sets the variables): neutrals by --pcs-tone-back, the accent by --pcs-tone, as the content scripts do for Proton's
+   colors. */
 :root {
-  --pcs-bg: --pcs-tone-back(#0f0e13);
-  --pcs-card: --pcs-tone-back(#16151b);
-  --pcs-row-hover: --pcs-tone-back(#1e1d24);
-  --pcs-text: --pcs-tone-back(#cfcdd6);
-  --pcs-text-weak: --pcs-tone-back(#8e8c97);
-  --pcs-text-hint: --pcs-tone-back(#64626c);
-  --pcs-accent: --pcs-tone(#6959a6);
-  --pcs-accent-hover: --pcs-tone(#7567ad);
+  --pcs-bg: oklab(from #0f0e13 clamp(0,l + var(--pcs-bl,0),1) calc(a*var(--pcs-bc,1) - b*var(--pcs-bs,0)) calc(a*var(--pcs-bs,0) + b*var(--pcs-bc,1)));
+  --pcs-card: oklab(from #16151b clamp(0,l + var(--pcs-bl,0),1) calc(a*var(--pcs-bc,1) - b*var(--pcs-bs,0)) calc(a*var(--pcs-bs,0) + b*var(--pcs-bc,1)));
+  --pcs-row-hover: oklab(from #1e1d24 clamp(0,l + var(--pcs-bl,0),1) calc(a*var(--pcs-bc,1) - b*var(--pcs-bs,0)) calc(a*var(--pcs-bs,0) + b*var(--pcs-bc,1)));
+  --pcs-text: oklab(from #cfcdd6 clamp(0,l + var(--pcs-bl,0),1) calc(a*var(--pcs-bc,1) - b*var(--pcs-bs,0)) calc(a*var(--pcs-bs,0) + b*var(--pcs-bc,1)));
+  --pcs-text-weak: oklab(from #8e8c97 clamp(0,l + var(--pcs-bl,0),1) calc(a*var(--pcs-bc,1) - b*var(--pcs-bs,0)) calc(a*var(--pcs-bs,0) + b*var(--pcs-bc,1)));
+  --pcs-text-hint: oklab(from #64626c clamp(0,l + var(--pcs-bl,0),1) calc(a*var(--pcs-bc,1) - b*var(--pcs-bs,0)) calc(a*var(--pcs-bs,0) + b*var(--pcs-bc,1)));
+  --pcs-accent: oklab(from #6959a6 clamp(0,l + var(--pcs-tl,0),1) calc(a*var(--pcs-tc,1) - b*var(--pcs-ts,0)) calc(a*var(--pcs-ts,0) + b*var(--pcs-tc,1)));
+  --pcs-accent-hover: oklab(from #7567ad clamp(0,l + var(--pcs-tl,0),1) calc(a*var(--pcs-tc,1) - b*var(--pcs-ts,0)) calc(a*var(--pcs-ts,0) + b*var(--pcs-tc,1)));
   /* Black or white, whichever reads on the accent */
   --pcs-on-accent: oklch(from var(--pcs-accent) clamp(0.2, (0.74 - l) * 1000, 1) 0 0);
-  --pcs-control-off: --pcs-tone-back(#2c2a33);
+  --pcs-control-off: oklab(from #2c2a33 clamp(0,l + var(--pcs-bl,0),1) calc(a*var(--pcs-bc,1) - b*var(--pcs-bs,0)) calc(a*var(--pcs-bs,0) + b*var(--pcs-bc,1)));
   --pcs-knob: #e6e4ec;
   color-scheme: dark;
 }

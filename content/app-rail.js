@@ -24,7 +24,7 @@ globalThis.PCS = globalThis.PCS || {};
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     svg.setAttribute('class', 'pcs-rail-defs');
     svg.setAttribute('aria-hidden', 'true');
-    svg.innerHTML = PCS.RAIL_DUOTONE_FILTERS + PCS.RAIL_MONOKAI_FILTERS;
+    PCS.setMarkup(svg, PCS.RAIL_DUOTONE_FILTERS + PCS.RAIL_MONOKAI_FILTERS);
     return svg;
   }
 
@@ -143,17 +143,19 @@ globalThis.PCS = globalThis.PCS || {};
     }
     if (rail.parentNode !== document.body) document.body.appendChild(rail);
 
-    // Enabled items in the stored order. One group sits at the top, the other at the bottom above the « button.
+    // Enabled items in the stored order. One group is placed at the top, the other at the bottom above the « button.
     const items = settings.railOrder.map(id => PCS.RAIL_ITEMS.find(item => item.id === id))
       .filter(item => item && settings.railItems.includes(item.id));
     const apps = items.filter(item => item.kind === 'app');
-    // Icon colors Solid and Monokai draw the icons through the duotone scales; Default keeps Proton's colors.
+    // With Icon colors on Solid or Monokai, the icons are drawn through the duotone scales. On Default, Proton's colors
+    // are unchanged.
     const muted = settings.railIconColors !== 'default';
     // A side panel shows only where Proton offers it (its button is in Proton's right rail on this page).
     const panels = items.filter(item => item.kind === 'panel' && document.querySelector(`[data-testid="${item.testid}"]`));
     const appsOnTop = !settings.railPanelsOnTop;
-    // Proton's applications button moves into the rail's top slot (app-rail.css) on sites where Proton's logo bar
-    // has one. appsButtonHere comes from the catalog and earlier visits, so the slot is there before Proton renders it.
+    // On sites where Proton's logo bar has an applications button, the button is placed in the rail's top slot
+    // (app-rail.css). With appsButtonHere read from the catalog and earlier visits, the slot is in place before the
+    // button is rendered.
     const appsButton = settings.railAppsButton &&
       (appsButtonHere || !!document.querySelector('.logo-container .apps-dropdown-button'));
     const signature = JSON.stringify([
@@ -178,7 +180,7 @@ globalThis.PCS = globalThis.PCS || {};
       slot.setAttribute('aria-label', 'Proton applications');
       slot.setAttribute('aria-haspopup', 'dialog');
       slot.setAttribute('aria-expanded', 'false');
-      slot.innerHTML = PROTON_APPS_GLYPH;
+      PCS.setMarkup(slot, PROTON_APPS_GLYPH);
       rail.appendChild(slot);
     }
     const bottom = document.createElement('div');

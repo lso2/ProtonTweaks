@@ -1,7 +1,8 @@
 /*
  * Tone values for the color settings: accent Hue, Saturation and Brightness, Two tone, unread row Hue and Saturation,
- * background Hue, Saturation and Brightness, text brightness, and the Side Rail Solid color. Turns them into the CSS variables tone-functions.css reads, and
- * repeats the accent turn in JavaScript for colors CSS cannot reach (the rail icons' filter in content/rail-tone.js).
+ * background Hue, Saturation and Brightness, text brightness, and the Side Rail Solid color. Turns them into the CSS
+ * variables the tone formulas read (tools/tone-formulas.js), and repeats the accent turn in JavaScript for colors CSS
+ * cannot reach (the rail icons' filter in content/rail-tone.js).
  * Globals: PCS.TWO_TONE_TURN, PCS.MONOKAI_ICON_TURN, PCS.themeTone, PCS.toneVars, PCS.toneHex.
  * Doc: docs/notes/shared/tone-math.js.md
  */
@@ -59,7 +60,7 @@ globalThis.PCS = globalThis.PCS || {};
     };
   };
 
-  // The custom properties tone-functions.css reads, from PCS.themeTone. An empty string means unset (no change).
+  // The custom properties the tone formulas read, from PCS.themeTone. An empty string means unset (no change).
   // --pcs-tc/ts accent turn, --pcs-ic/is logo turn by the icon hue, --pcs-rc/rs unread row turn, --pcs-bc/bs background
   // turn: cosine and sine of the hue times the Saturation factor. --pcs-tl and --pcs-bl lightness shifts, --pcs-tx-dim and --pcs-tx-up text mixes.
   PCS.toneVars = function (tone) {
@@ -107,7 +108,7 @@ globalThis.PCS = globalThis.PCS || {};
       .toString(16).padStart(2, '0')).join('');
   }
 
-  // The --pcs-tone() turn of a #rrggbb color: a and b rotated by cos and sin (already scaled by the Saturation
+  // The --pcs-tone formula's turn of a #rrggbb color: a and b rotated by cos and sin (already scaled by the Saturation
   // factor), lightness shifted and kept between 0 and 1. Out-of-gamut results are clipped per channel, as Chrome does.
   PCS.toneHex = function (hex, cos, sin, shift) {
     const [L, A, B] = hexToOklab(hex);
